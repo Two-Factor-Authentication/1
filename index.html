@@ -164,7 +164,7 @@
     #app {
       max-width: 1040px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
+      padding: 28px 18px 56px;
     }
 
     header {
@@ -226,11 +226,15 @@
       margin-top: 6px;
     }
 
-    /* LIGHTYEAR-STYLE PERFORMANCE PANEL */
+    /* LIGHTYEAR-STYLE PANELS */
     .ly-card {
       background: #050507;
       border: 1px solid var(--border);
       padding: 26px 26px 20px;
+    }
+
+    .ly-card + .ly-card {
+      margin-top: 20px;
     }
 
     .ly-top {
@@ -238,15 +242,21 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .ly-heading {
       font-size: 15px;
       font-weight: 500;
       color: var(--ink);
-      margin: 0 0 14px 0;
+      margin: 0 0 12px 0;
       letter-spacing: -0.01em;
+    }
+
+    .ly-heading-muted {
+      color: var(--dim);
+      font-weight: 400;
+      margin-left: 6px;
     }
 
     .ly-big-val {
@@ -256,6 +266,10 @@
       letter-spacing: -0.03em;
       line-height: 1.05;
       font-variant-numeric: tabular-nums;
+    }
+
+    .ly-big-val.market-val {
+      color: var(--ink);
     }
 
     .ly-delta {
@@ -271,6 +285,13 @@
       color: var(--muted);
     }
 
+    .ly-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
     .ly-status {
       font-family: var(--mono);
       font-size: 11px;
@@ -281,6 +302,30 @@
       white-space: nowrap;
     }
 
+    .mk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      background: #23232a;
+      color: var(--ink);
+    }
+
+    .mk-badge.pos-bg {
+      background: var(--pos);
+      color: #050507;
+    }
+
+    .mk-badge.neg-bg {
+      background: var(--neg);
+      color: #050507;
+    }
+
     .ly-chart-wrap {
       position: relative;
       width: 100%;
@@ -289,7 +334,7 @@
       touch-action: none;
     }
 
-    #ly-canvas {
+    .ly-chart-wrap canvas {
       width: 100%;
       height: 100%;
       display: block;
@@ -389,29 +434,29 @@
       </div>
     </section>
 
-    <!-- LIGHTYEAR-STYLE PERFORMANCE PANEL -->
+    <!-- GRAPH 1: PORTFOLIO PERFORMANCE -->
     <section class="ly-card">
       <div class="ly-top">
         <div>
           <h2 class="ly-heading">Investeerimiskonto</h2>
-          <div id="ly-val" class="ly-big-val">30,00 €</div>
+          <div id="pf-val" class="ly-big-val">30,00 €</div>
           <div class="ly-delta">
-            <span id="ly-arrow" class="flat">→</span>
-            <span id="ly-change" class="flat">0,00% (0,00 €)</span>
+            <span id="pf-arrow" class="flat">→</span>
+            <span id="pf-change" class="flat">0,00% (0,00 €)</span>
             <span class="ly-delta-period">·</span>
-            <span id="ly-period" class="ly-delta-period">Täna</span>
+            <span id="pf-period" class="ly-delta-period">Täna</span>
           </div>
         </div>
-        <div id="ly-status" class="ly-status">SYNCING</div>
+        <div id="pf-status" class="ly-status">SYNCING</div>
       </div>
 
       <div class="ly-chart-wrap">
-        <canvas id="ly-canvas"></canvas>
+        <canvas id="pf-canvas"></canvas>
       </div>
 
       <div class="ly-divider"></div>
 
-      <div class="ly-ranges" id="ly-ranges">
+      <div class="ly-ranges" id="pf-ranges">
         <button type="button" class="range-btn active" data-range="1D">1P</button>
         <button type="button" class="range-btn" data-range="1W">1N</button>
         <button type="button" class="range-btn" data-range="1M">1K</button>
@@ -419,6 +464,43 @@
         <button type="button" class="range-btn" data-range="6M">6K</button>
         <button type="button" class="range-btn" data-range="YTD">YTD</button>
         <button type="button" class="range-btn" data-range="1Y">1A</button>
+        <button type="button" class="range-btn" data-range="5Y">5A</button>
+        <button type="button" class="range-btn" data-range="MAX">MAX</button>
+      </div>
+    </section>
+
+    <!-- GRAPH 2: GENERAL VWCE MARKET PRICE -->
+    <section class="ly-card">
+      <div class="ly-top">
+        <div>
+          <h2 class="ly-heading">Vanguard FTSE All-World<span class="ly-heading-muted">/ €VWCE</span></h2>
+          <div id="mk-val" class="ly-big-val market-val">169,22 €</div>
+          <div class="ly-delta">
+            <span id="mk-diff" class="flat">0,00 €</span>
+            <span class="ly-delta-period">·</span>
+            <span id="mk-period" class="ly-delta-period">1 aasta</span>
+          </div>
+        </div>
+        <div class="ly-right-col">
+          <div id="mk-status" class="ly-status">SYNCING</div>
+          <div id="mk-badge" class="mk-badge">→ 0,00%</div>
+        </div>
+      </div>
+
+      <div class="ly-chart-wrap">
+        <canvas id="mk-canvas"></canvas>
+      </div>
+
+      <div class="ly-divider"></div>
+
+      <div class="ly-ranges" id="mk-ranges">
+        <button type="button" class="range-btn" data-range="1D">1P</button>
+        <button type="button" class="range-btn" data-range="1W">1N</button>
+        <button type="button" class="range-btn" data-range="1M">1K</button>
+        <button type="button" class="range-btn" data-range="3M">3K</button>
+        <button type="button" class="range-btn" data-range="6M">6K</button>
+        <button type="button" class="range-btn" data-range="YTD">YTD</button>
+        <button type="button" class="range-btn active" data-range="1Y">1A</button>
         <button type="button" class="range-btn" data-range="5Y">5A</button>
         <button type="button" class="range-btn" data-range="MAX">MAX</button>
       </div>
@@ -435,7 +517,8 @@
       const CONFIG = {
         PASSWORD_HASH: "cea23596e00ddf3ac35a221d6c97bf7275d2bad0f20bfe8481df21b21f548445",
         SESSION_KEY: "vwce_tracker_unlocked_v4",
-        CACHE_KEY: "vwce_market_cache_v1",
+        PF_CACHE_KEY: "vwce_pf_cache_v2",
+        MK_CACHE_KEY: "vwce_mk_cache_v2",
 
         TICKER: "VWCE.DE",
         SHARES: 0.177284008,
@@ -457,6 +540,8 @@
         "5Y":  { yahooRange: "5y",  interval: "1wk", label: "5 aastat" },
         "MAX": { yahooRange: "max", interval: "1mo", label: "Kogu aeg" }
       };
+
+      const MONTHS_EE = ["jaan", "veebr", "märts", "apr", "mai", "juuni", "juuli", "aug", "sept", "okt", "nov", "dets"];
 
       const $ = (id) => document.getElementById(id);
 
@@ -561,11 +646,11 @@
         return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
       }
 
-      function fmtDateShort(ts, includeYear = false) {
+      function fmtDateEE(ts, includeYear = true) {
         const d = new Date(ts * 1000);
-        const day = String(d.getDate()).padStart(2, "0");
-        const mon = String(d.getMonth() + 1).padStart(2, "0");
-        return includeYear ? `${day}.${mon}.${d.getFullYear()}` : `${day}.${mon}`;
+        const day = d.getDate();
+        const mon = MONTHS_EE[d.getMonth()];
+        return includeYear ? `${day}. ${mon} ${d.getFullYear()}` : `${day}. ${mon}`;
       }
 
       function fmtDateFull(ts, withTime = false) {
@@ -578,24 +663,10 @@
       }
 
       // =========================================================================
-      // MARKET DATA FETCHING (YAHOO FINANCE VWCE.DE VIA CORS PROXY FALLBACK)
+      // SHARED YAHOO FINANCE FETCHER (WITH SHORT TTL CACHE)
       // =========================================================================
-      let activeRange = "1D";
-      let seriesCache = {};
-      let currentDataset = null;
-      let hoverIndex = null;
-      let renderedPoints = [];
-      let refreshTimer = null;
-
-      function defaultFallbackDataset() {
-        return {
-          points: [{ ts: CONFIG.BUY_TS, price: CONFIG.BUY_PRICE, value: CONFIG.COST_BASIS }],
-          baselineValue: CONFIG.COST_BASIS,
-          axisStartTs: CONFIG.BUY_TS,
-          axisEndTs: CONFIG.BUY_TS + 7 * 3600,
-          source: "OFFLINE"
-        };
-      }
+      const rawYahooCache = {};
+      const inflightFetches = {};
 
       async function fetchWithTimeout(url, ms = 6500) {
         const ctrl = new AbortController();
@@ -609,7 +680,15 @@
         }
       }
 
-      async function fetchYahooChart(rangeKey) {
+      async function getYahooChart(rangeKey, force = false) {
+        const cached = rawYahooCache[rangeKey];
+        if (!force && cached && Date.now() - cached.fetchedAt < 30000) {
+          return cached.result;
+        }
+        if (inflightFetches[rangeKey]) {
+          return inflightFetches[rangeKey];
+        }
+
         const cfg = RANGES[rangeKey];
         const target = `https://query1.finance.yahoo.com/v8/finance/chart/${CONFIG.TICKER}?range=${cfg.yahooRange}&interval=${cfg.interval}&includePrePost=false`;
         const proxies = [
@@ -618,21 +697,31 @@
           `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`
         ];
 
-        for (const url of proxies) {
-          try {
-            const json = await fetchWithTimeout(url, 6500);
-            const result = json && json.chart && json.chart.result && json.chart.result[0];
-            if (result && Array.isArray(result.timestamp)) {
-              return result;
+        const promise = (async () => {
+          for (const url of proxies) {
+            try {
+              const json = await fetchWithTimeout(url, 6500);
+              const result = json && json.chart && json.chart.result && json.chart.result[0];
+              if (result && Array.isArray(result.timestamp)) {
+                rawYahooCache[rangeKey] = { result, fetchedAt: Date.now() };
+                return result;
+              }
+            } catch {
+              // try next proxy
             }
-          } catch {
-            // try next proxy
           }
+          throw new Error("All market data proxies failed");
+        })();
+
+        inflightFetches[rangeKey] = promise;
+        try {
+          return await promise;
+        } finally {
+          delete inflightFetches[rangeKey];
         }
-        throw new Error("All market data proxies failed");
       }
 
-      function normalizeYahooData(result, rangeKey) {
+      function extractRawSeries(result) {
         const meta = result.meta || {};
         const timestamps = result.timestamp || [];
         const closes = (result.indicators && result.indicators.quote && result.indicators.quote[0] && result.indicators.quote[0].close) || [];
@@ -642,37 +731,33 @@
           const price = closes[i];
           const ts = timestamps[i];
           if (typeof price === "number" && Number.isFinite(price) && price > 0) {
-            raw.push({ ts, price, value: price * CONFIG.SHARES });
+            raw.push({ ts, price });
           }
         }
 
-        // Append regularMarketPrice as latest live tick if newer
         if (typeof meta.regularMarketPrice === "number" && meta.regularMarketPrice > 0) {
           const mTs = meta.regularMarketTime || Math.floor(Date.now() / 1000);
           const last = raw[raw.length - 1];
           if (!last || mTs > last.ts) {
-            raw.push({
-              ts: mTs,
-              price: meta.regularMarketPrice,
-              value: meta.regularMarketPrice * CONFIG.SHARES
-            });
-          } else if (last) {
+            raw.push({ ts: mTs, price: meta.regularMarketPrice });
+          } else {
             last.price = meta.regularMarketPrice;
-            last.value = meta.regularMarketPrice * CONFIG.SHARES;
           }
         }
+        return { meta, raw };
+      }
 
-        // Keep only points on or after the user's purchase time
-        let pts = raw.filter((p) => p.ts >= CONFIG.BUY_TS);
+      // =========================================================================
+      // NORMALIZERS (PORTFOLIO VS GENERAL MARKET PRICE)
+      // =========================================================================
+      function normalizePortfolioData(result, rangeKey) {
+        const { meta, raw } = extractRawSeries(result);
+        const mapped = raw.map((r) => ({ ts: r.ts, price: r.price, value: r.price * CONFIG.SHARES }));
 
-        const buyPoint = {
-          ts: CONFIG.BUY_TS,
-          price: CONFIG.BUY_PRICE,
-          value: CONFIG.COST_BASIS
-        };
+        let pts = mapped.filter((p) => p.ts >= CONFIG.BUY_TS);
+        const buyPoint = { ts: CONFIG.BUY_TS, price: CONFIG.BUY_PRICE, value: CONFIG.COST_BASIS };
 
-        // Determine if this timeframe starts at or before the buy date
-        const firstRawTs = raw.length > 0 ? raw[0].ts : CONFIG.BUY_TS;
+        const firstRawTs = mapped.length > 0 ? mapped[0].ts : CONFIG.BUY_TS;
         const includesBuyDate = firstRawTs <= CONFIG.BUY_TS || rangeKey === "MAX";
 
         if (pts.length === 0) {
@@ -681,7 +766,6 @@
           pts.unshift(buyPoint);
         }
 
-        // Baseline for delta calculation
         let baselineValue = pts[0].value;
         if (rangeKey === "1D" && !includesBuyDate && typeof meta.chartPreviousClose === "number" && meta.chartPreviousClose > 0) {
           baselineValue = meta.chartPreviousClose * CONFIG.SHARES;
@@ -689,7 +773,6 @@
           baselineValue = CONFIG.COST_BASIS;
         }
 
-        // Axis bounds (for 1D, span full session like Lightyear so intraday progresses left-to-right)
         let axisStartTs = pts[0].ts;
         let axisEndTs = pts[pts.length - 1].ts;
 
@@ -700,135 +783,85 @@
           if (axisEndTs <= axisStartTs) axisEndTs = axisStartTs + 3600;
         }
 
-        return {
-          points: pts,
-          baselineValue,
-          axisStartTs,
-          axisEndTs,
-          source: "LIVE"
-        };
+        return { points: pts, baselineValue, axisStartTs, axisEndTs, source: "LIVE" };
       }
 
-      async function loadRange(rangeKey, silent = false) {
-        activeRange = rangeKey;
-        hoverIndex = null;
+      function normalizeMarketData(result, rangeKey) {
+        const { meta, raw } = extractRawSeries(result);
+        let pts = raw.map((r) => ({ ts: r.ts, price: r.price, value: r.price }));
 
-        document.querySelectorAll(".range-btn").forEach((btn) => {
-          btn.classList.toggle("active", btn.getAttribute("data-range") === rangeKey);
-        });
-
-        if (!silent) {
-          $("ly-status").textContent = "SYNCING";
+        if (pts.length === 0) {
+          pts = [{ ts: CONFIG.BUY_TS, price: CONFIG.BUY_PRICE, value: CONFIG.BUY_PRICE }];
         }
 
-        try {
-          const result = await fetchYahooChart(rangeKey);
-          let ds = normalizeYahooData(result, rangeKey);
-
-          // If a longer range only has 1 point because position was opened today,
-          // reuse today's intraday points if we already have them
-          if (ds.points.length < 2 && rangeKey !== "1D") {
-            const intraday = seriesCache["1D"] || normalizeYahooData(await fetchYahooChart("1D"), "1D");
-            seriesCache["1D"] = intraday;
-            if (intraday.points.length >= 2) {
-              ds = {
-                ...intraday,
-                axisStartTs: intraday.points[0].ts,
-                axisEndTs: intraday.points[intraday.points.length - 1].ts
-              };
-            }
-          }
-
-          seriesCache[rangeKey] = ds;
-          currentDataset = ds;
-          safeLocalSet(CONFIG.CACHE_KEY, JSON.stringify({ rangeKey, ds, savedAt: Date.now() }));
-          updateUI();
-        } catch {
-          // Try cached data before falling back to initial trade
-          if (seriesCache[rangeKey]) {
-            currentDataset = { ...seriesCache[rangeKey], source: "CACHED" };
-          } else {
-            const rawCache = safeLocalGet(CONFIG.CACHE_KEY);
-            if (rawCache) {
-              try {
-                const parsed = JSON.parse(rawCache);
-                if (parsed && parsed.ds && Array.isArray(parsed.ds.points)) {
-                  currentDataset = { ...parsed.ds, source: "CACHED" };
-                }
-              } catch { /* ignore */ }
-            }
-          }
-          if (!currentDataset) {
-            currentDataset = defaultFallbackDataset();
-          }
-          updateUI();
+        let baselineValue = pts[0].value;
+        if (rangeKey === "1D" && typeof meta.chartPreviousClose === "number" && meta.chartPreviousClose > 0) {
+          baselineValue = meta.chartPreviousClose;
         }
+
+        let axisStartTs = pts[0].ts;
+        let axisEndTs = pts[pts.length - 1].ts;
+
+        if (rangeKey === "1D" && meta.currentTradingPeriod && meta.currentTradingPeriod.regular) {
+          const reg = meta.currentTradingPeriod.regular;
+          axisStartTs = reg.start;
+          axisEndTs = Math.max(reg.end, pts[pts.length - 1].ts);
+          if (axisEndTs <= axisStartTs) axisEndTs = axisStartTs + 3600;
+        }
+
+        return { points: pts, baselineValue, axisStartTs, axisEndTs, source: "LIVE" };
       }
 
       // =========================================================================
-      // UI UPDATES (KPI + LIGHTYEAR HEADER + SMOOTH CANVAS CHART)
+      // CHART STATE
       // =========================================================================
-      function updateHeaderDisplay(point) {
-        const ds = currentDataset || defaultFallbackDataset();
-        const latest = ds.points[ds.points.length - 1];
-        const active = point || latest;
-        const base = ds.baselineValue || CONFIG.COST_BASIS;
+      const pfState = {
+        range: "1D",
+        cache: {},
+        dataset: {
+          points: [{ ts: CONFIG.BUY_TS, price: CONFIG.BUY_PRICE, value: CONFIG.COST_BASIS }],
+          baselineValue: CONFIG.COST_BASIS,
+          axisStartTs: CONFIG.BUY_TS,
+          axisEndTs: CONFIG.BUY_TS + 7 * 3600,
+          source: "OFFLINE"
+        },
+        hoverIndex: null,
+        renderedPoints: []
+      };
 
-        const diff = cleanZero(active.value - base);
-        const pct = base > 0 ? cleanZero((diff / base) * 100) : 0;
+      const mkState = {
+        range: "1Y",
+        cache: {},
+        dataset: {
+          points: [{ ts: CONFIG.BUY_TS, price: CONFIG.BUY_PRICE, value: CONFIG.BUY_PRICE }],
+          baselineValue: CONFIG.BUY_PRICE,
+          axisStartTs: CONFIG.BUY_TS - 365 * 86400,
+          axisEndTs: CONFIG.BUY_TS,
+          source: "OFFLINE"
+        },
+        hoverIndex: null,
+        renderedPoints: []
+      };
 
-        $("ly-val").textContent = fmtEurEE(active.value);
+      let latestLiveTick = { ts: CONFIG.BUY_TS, price: CONFIG.BUY_PRICE };
+      let refreshTimer = null;
 
-        const arrowEl = $("ly-arrow");
-        const changeEl = $("ly-change");
-        const periodEl = $("ly-period");
-
-        let cls = "flat";
-        let arrow = "→";
-        if (diff > 0) { cls = "pos"; arrow = "↑"; }
-        else if (diff < 0) { cls = "neg"; arrow = "↓"; }
-
-        arrowEl.className = cls;
-        arrowEl.textContent = arrow;
-
-        changeEl.className = cls;
-        const absDiffStr = fmtEurEE(Math.abs(diff));
-        changeEl.textContent = `${fmtPctEE(pct)} (${diff < 0 ? "-" : ""}${absDiffStr})`;
-
-        if (point) {
-          periodEl.textContent = activeRange === "1D" || activeRange === "1W"
-            ? fmtDateFull(active.ts, true)
-            : fmtDateFull(active.ts, false);
-        } else {
-          periodEl.textContent = RANGES[activeRange].label;
+      function updateKPIs(tick) {
+        if (tick && tick.price > 0 && tick.ts >= latestLiveTick.ts) {
+          latestLiveTick = tick;
         }
-      }
-
-      function updateKPIs() {
-        const ds = currentDataset || defaultFallbackDataset();
-        const latest = ds.points[ds.points.length - 1];
-
-        $("kpi-value").textContent = fmtEurCard(latest.value);
-        $("kpi-price-sub").textContent = `€${latest.price.toFixed(2)}/sh (${fmtDateFull(latest.ts, false)})`;
-
+        const currentVal = latestLiveTick.price * CONFIG.SHARES;
+        $("kpi-value").textContent = fmtEurCard(currentVal);
+        $("kpi-price-sub").textContent = `€${latestLiveTick.price.toFixed(2)}/sh (${fmtDateFull(latestLiveTick.ts, false)})`;
         $("kpi-invested").textContent = fmtEurCard(CONFIG.COST_BASIS);
         $("kpi-fees-sub").textContent = `Fees: ${fmtEurCard(CONFIG.FEES)}`;
-
         $("kpi-shares").textContent = CONFIG.SHARES.toFixed(9);
         $("kpi-avg-sub").textContent = `Avg buy: €${CONFIG.BUY_PRICE.toFixed(2)}`;
-
-        $("ly-status").textContent = ds.source === "LIVE"
-          ? `LIVE · ${fmtTimeHHMM(latest.ts)}`
-          : ds.source;
       }
 
-      function updateUI() {
-        updateKPIs();
-        updateHeaderDisplay(null);
-        drawChart();
-      }
-
-      // Monotone cubic Hermite spline (smooth like Lightyear, zero overshoot)
+      // =========================================================================
+      // SHARED CANVAS RENDERER (LIGHTYEAR STYLE)
+      // =========================================================================
       function traceSmoothPath(ctx, coords) {
         const n = coords.length;
         if (n === 0) return;
@@ -837,6 +870,12 @@
         if (n === 1) return;
         if (n === 2) {
           ctx.lineTo(coords[1].x, coords[1].y);
+          return;
+        }
+
+        // Crisp polyline for dense series (1Y/5Y), smooth Hermite spline for intraday
+        if (n > 85) {
+          for (let i = 1; i < n; i++) ctx.lineTo(coords[i].x, coords[i].y);
           return;
         }
 
@@ -872,8 +911,8 @@
         }
       }
 
-      function drawChart() {
-        const canvas = $("ly-canvas");
+      function drawLightyearChart(canvasId, chartState, lineColor, dotColor) {
+        const canvas = $(canvasId);
         const rect = canvas.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;
 
@@ -886,17 +925,16 @@
 
         const W = rect.width;
         const H = rect.height;
-        const pad = { top: 38, right: 16, bottom: 30, left: 8 };
+        const pad = { top: 40, right: 16, bottom: 52, left: 8 };
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
 
         ctx.clearRect(0, 0, W, H);
 
-        const ds = currentDataset || defaultFallbackDataset();
+        const ds = chartState.dataset;
         const pts = ds.points;
         if (!pts || pts.length === 0) return;
 
-        // Y bounds
         let minVal = Infinity;
         let maxVal = -Infinity;
         let minIdx = 0;
@@ -910,20 +948,20 @@
         let yMin = minVal;
         let yMax = maxVal;
         if (Math.abs(yMax - yMin) < 0.0001) {
-          yMin -= 0.5;
-          yMax += 0.5;
+          const padVal = Math.max(0.5, yMax * 0.02);
+          yMin -= padVal;
+          yMax += padVal;
         } else {
           const span = yMax - yMin;
-          yMin -= span * 0.14;
-          yMax += span * 0.14;
+          yMin -= span * 0.08;
+          yMax += span * 0.08;
         }
 
-        // X bounds
         const startTs = ds.axisStartTs || pts[0].ts;
         const endTs = Math.max(ds.axisEndTs || pts[pts.length - 1].ts, startTs + 1);
 
         const xForTs = (ts) => {
-          if (pts.length === 1 && activeRange !== "1D") return pad.left + plotW * 0.5;
+          if (pts.length === 1 && chartState.range !== "1D") return pad.left + plotW * 0.5;
           const ratio = Math.max(0, Math.min(1, (ts - startTs) / (endTs - startTs)));
           return pad.left + ratio * plotW;
         };
@@ -935,9 +973,9 @@
           y: yForVal(p.value),
           pt: p
         }));
-        renderedPoints = coords;
+        chartState.renderedPoints = coords;
 
-        // Bottom X-axis labels (5 evenly spaced timestamps like Lightyear)
+        // Bottom X-axis labels (5 evenly spaced timestamps)
         const tickCount = 5;
         ctx.font = "12px Inter, -apple-system, sans-serif";
         ctx.fillStyle = "#6e6e7a";
@@ -953,28 +991,28 @@
           else ctx.textAlign = "center";
 
           let label;
-          if (activeRange === "1D") {
+          if (chartState.range === "1D") {
             label = fmtTimeHHMM(ts);
-          } else if (activeRange === "5Y" || activeRange === "MAX") {
-            label = fmtDateShort(ts, true);
+          } else if (chartState.range === "1W" || chartState.range === "1M") {
+            label = fmtDateEE(ts, false);
           } else {
-            label = fmtDateShort(ts, false);
+            label = fmtDateEE(ts, true);
           }
           ctx.fillText(label, x, H - 4);
         }
 
-        // Smooth main line
+        // Main curve
         if (coords.length > 1) {
           traceSmoothPath(ctx, coords);
-          ctx.strokeStyle = "#9aa4f8";
-          ctx.lineWidth = 2;
+          ctx.strokeStyle = lineColor;
+          ctx.lineWidth = 1.85;
           ctx.lineJoin = "round";
           ctx.lineCap = "round";
           ctx.stroke();
         }
 
-        // High & Low callout ticks (exact Lightyear style)
-        ctx.font = "13px Inter, -apple-system, sans-serif";
+        // High & Low peak labels
+        ctx.font = "12px Inter, -apple-system, sans-serif";
         ctx.fillStyle = "#e4e4e7";
         ctx.strokeStyle = "#71717a";
         ctx.lineWidth = 1;
@@ -982,8 +1020,8 @@
         const drawMarkerLabel = (coord, text, above) => {
           const w = ctx.measureText(text).width;
           const tx = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, coord.x));
-          const tickStart = above ? coord.y - 7 : coord.y + 7;
-          const tickEnd = above ? coord.y - 13 : coord.y + 13;
+          const tickStart = above ? coord.y - 6 : coord.y + 6;
+          const tickEnd = above ? coord.y - 12 : coord.y + 12;
 
           ctx.beginPath();
           ctx.moveTo(coord.x, tickStart);
@@ -1006,18 +1044,18 @@
         const lastCoord = coords[coords.length - 1];
         ctx.beginPath();
         ctx.arc(lastCoord.x, lastCoord.y, 3.5, 0, Math.PI * 2);
-        ctx.fillStyle = "#a6aefb";
+        ctx.fillStyle = dotColor;
         ctx.fill();
 
-        // Interactive hover scrub hairline + active dot
-        if (hoverIndex !== null && coords[hoverIndex]) {
-          const hc = coords[hoverIndex];
+        // Hover scrub hairline + highlight dot
+        if (chartState.hoverIndex !== null && coords[chartState.hoverIndex]) {
+          const hc = coords[chartState.hoverIndex];
           ctx.save();
           ctx.strokeStyle = "#3f3f4a";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(Math.round(hc.x) + 0.5, pad.top - 10);
-          ctx.lineTo(Math.round(hc.x) + 0.5, H - pad.bottom);
+          ctx.lineTo(Math.round(hc.x) + 0.5, H - 24);
           ctx.stroke();
           ctx.restore();
 
@@ -1031,30 +1069,236 @@
         }
       }
 
-      function scrubAtClientX(clientX) {
-        if (!renderedPoints.length) return;
-        const rect = $("ly-canvas").getBoundingClientRect();
-        const x = clientX - rect.left;
+      // =========================================================================
+      // CHART 1: PORTFOLIO ("INVESTEERIMISKONTO")
+      // =========================================================================
+      function renderPortfolioHeader(point) {
+        const ds = pfState.dataset;
+        const latest = ds.points[ds.points.length - 1];
+        const active = point || latest;
+        const base = ds.baselineValue || CONFIG.COST_BASIS;
 
-        let bestIdx = 0;
-        let bestDist = Infinity;
-        for (let i = 0; i < renderedPoints.length; i++) {
-          const d = Math.abs(renderedPoints[i].x - x);
-          if (d < bestDist) {
-            bestDist = d;
-            bestIdx = i;
-          }
+        const diff = cleanZero(active.value - base);
+        const pct = base > 0 ? cleanZero((diff / base) * 100) : 0;
+
+        $("pf-val").textContent = fmtEurEE(active.value);
+
+        let cls = "flat";
+        let arrow = "→";
+        if (diff > 0) { cls = "pos"; arrow = "↑"; }
+        else if (diff < 0) { cls = "neg"; arrow = "↓"; }
+
+        $("pf-arrow").className = cls;
+        $("pf-arrow").textContent = arrow;
+        $("pf-change").className = cls;
+        $("pf-change").textContent = `${fmtPctEE(pct)} (${diff < 0 ? "-" : ""}${fmtEurEE(Math.abs(diff))})`;
+
+        if (point) {
+          $("pf-period").textContent = pfState.range === "1D" || pfState.range === "1W"
+            ? fmtDateFull(active.ts, true)
+            : fmtDateEE(active.ts, true);
+        } else {
+          $("pf-period").textContent = RANGES[pfState.range].label;
         }
-        hoverIndex = bestIdx;
-        updateHeaderDisplay(renderedPoints[bestIdx].pt);
-        drawChart();
       }
 
-      function clearScrub() {
-        if (hoverIndex === null) return;
-        hoverIndex = null;
-        updateHeaderDisplay(null);
-        drawChart();
+      function renderPortfolio() {
+        const ds = pfState.dataset;
+        const latest = ds.points[ds.points.length - 1];
+        updateKPIs(latest);
+        $("pf-status").textContent = ds.source === "LIVE" ? `LIVE · ${fmtTimeHHMM(latest.ts)}` : ds.source;
+        renderPortfolioHeader(pfState.hoverIndex !== null && pfState.renderedPoints[pfState.hoverIndex]
+          ? pfState.renderedPoints[pfState.hoverIndex].pt
+          : null);
+        drawLightyearChart("pf-canvas", pfState, "#9aa4f8", "#a6aefb");
+      }
+
+      async function loadPortfolioRange(rangeKey, silent = false) {
+        pfState.range = rangeKey;
+        pfState.hoverIndex = null;
+
+        $("pf-ranges").querySelectorAll(".range-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-range") === rangeKey);
+        });
+        if (!silent) $("pf-status").textContent = "SYNCING";
+
+        try {
+          const result = await getYahooChart(rangeKey, silent);
+          let ds = normalizePortfolioData(result, rangeKey);
+
+          if (ds.points.length < 2 && rangeKey !== "1D") {
+            const intraday = pfState.cache["1D"] || normalizePortfolioData(await getYahooChart("1D"), "1D");
+            pfState.cache["1D"] = intraday;
+            if (intraday.points.length >= 2) {
+              ds = {
+                ...intraday,
+                axisStartTs: intraday.points[0].ts,
+                axisEndTs: intraday.points[intraday.points.length - 1].ts
+              };
+            }
+          }
+
+          pfState.cache[rangeKey] = ds;
+          pfState.dataset = ds;
+          safeLocalSet(CONFIG.PF_CACHE_KEY, JSON.stringify({ ds, savedAt: Date.now() }));
+          renderPortfolio();
+        } catch {
+          if (pfState.cache[rangeKey]) {
+            pfState.dataset = { ...pfState.cache[rangeKey], source: "CACHED" };
+          } else {
+            const raw = safeLocalGet(CONFIG.PF_CACHE_KEY);
+            if (raw) {
+              try {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.ds && Array.isArray(parsed.ds.points)) {
+                  pfState.dataset = { ...parsed.ds, source: "CACHED" };
+                }
+              } catch { /* ignore */ }
+            }
+          }
+          renderPortfolio();
+        }
+      }
+
+      // =========================================================================
+      // CHART 2: GENERAL VWCE MARKET PRICE
+      // =========================================================================
+      function getMarketColors(ds) {
+        const latest = ds.points[ds.points.length - 1];
+        const diff = cleanZero(latest.value - ds.baselineValue);
+        if (diff < 0) return { line: "#f87171", dot: "#f87171" };
+        return { line: "#4ade80", dot: "#4ade80" };
+      }
+
+      function renderMarketHeader(point) {
+        const ds = mkState.dataset;
+        const latest = ds.points[ds.points.length - 1];
+        const active = point || latest;
+        const base = ds.baselineValue || active.value;
+
+        const diff = cleanZero(active.value - base);
+        const pct = base > 0 ? cleanZero((diff / base) * 100) : 0;
+
+        $("mk-val").textContent = fmtEurEE(active.value);
+
+        const badge = $("mk-badge");
+        const diffEl = $("mk-diff");
+        badge.classList.remove("pos-bg", "neg-bg");
+        diffEl.classList.remove("pos", "neg", "flat");
+
+        if (diff > 0) {
+          badge.classList.add("pos-bg");
+          badge.textContent = `↑ ${fmtPctEE(pct)}`;
+          diffEl.classList.add("pos");
+          diffEl.textContent = `+${fmtEurEE(diff)}`;
+        } else if (diff < 0) {
+          badge.classList.add("neg-bg");
+          badge.textContent = `↓ ${fmtPctEE(pct)}`;
+          diffEl.classList.add("neg");
+          diffEl.textContent = `-${fmtEurEE(Math.abs(diff))}`;
+        } else {
+          badge.textContent = `→ 0,00%`;
+          diffEl.classList.add("flat");
+          diffEl.textContent = `0,00 €`;
+        }
+
+        if (point) {
+          $("mk-period").textContent = mkState.range === "1D" || mkState.range === "1W"
+            ? fmtDateFull(active.ts, true)
+            : fmtDateEE(active.ts, true);
+        } else {
+          $("mk-period").textContent = RANGES[mkState.range].label;
+        }
+      }
+
+      function renderMarket() {
+        const ds = mkState.dataset;
+        const latest = ds.points[ds.points.length - 1];
+        updateKPIs(latest);
+        $("mk-status").textContent = ds.source === "LIVE" ? `LIVE · ${fmtTimeHHMM(latest.ts)}` : ds.source;
+        renderMarketHeader(mkState.hoverIndex !== null && mkState.renderedPoints[mkState.hoverIndex]
+          ? mkState.renderedPoints[mkState.hoverIndex].pt
+          : null);
+        const colors = getMarketColors(ds);
+        drawLightyearChart("mk-canvas", mkState, colors.line, colors.dot);
+      }
+
+      async function loadMarketRange(rangeKey, silent = false) {
+        mkState.range = rangeKey;
+        mkState.hoverIndex = null;
+
+        $("mk-ranges").querySelectorAll(".range-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-range") === rangeKey);
+        });
+        if (!silent) $("mk-status").textContent = "SYNCING";
+
+        try {
+          const result = await getYahooChart(rangeKey, silent);
+          const ds = normalizeMarketData(result, rangeKey);
+          mkState.cache[rangeKey] = ds;
+          mkState.dataset = ds;
+          safeLocalSet(CONFIG.MK_CACHE_KEY, JSON.stringify({ rangeKey, ds, savedAt: Date.now() }));
+          renderMarket();
+        } catch {
+          if (mkState.cache[rangeKey]) {
+            mkState.dataset = { ...mkState.cache[rangeKey], source: "CACHED" };
+          } else {
+            const raw = safeLocalGet(CONFIG.MK_CACHE_KEY);
+            if (raw) {
+              try {
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.ds && Array.isArray(parsed.ds.points)) {
+                  mkState.dataset = { ...parsed.ds, source: "CACHED" };
+                }
+              } catch { /* ignore */ }
+            }
+          }
+          renderMarket();
+        }
+      }
+
+      // =========================================================================
+      // INTERACTIVE SCRUBBING HELPER
+      // =========================================================================
+      function bindChartScrub(canvasId, chartState, onHeaderUpdate, onRedraw) {
+        const canvas = $(canvasId);
+
+        function scrub(clientX) {
+          const pts = chartState.renderedPoints;
+          if (!pts.length) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = clientX - rect.left;
+
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          for (let i = 0; i < pts.length; i++) {
+            const d = Math.abs(pts[i].x - x);
+            if (d < bestDist) {
+              bestDist = d;
+              bestIdx = i;
+            }
+          }
+          chartState.hoverIndex = bestIdx;
+          onHeaderUpdate(pts[bestIdx].pt);
+          onRedraw();
+        }
+
+        function clear() {
+          if (chartState.hoverIndex === null) return;
+          chartState.hoverIndex = null;
+          onHeaderUpdate(null);
+          onRedraw();
+        }
+
+        canvas.addEventListener("mousemove", (e) => scrub(e.clientX));
+        canvas.addEventListener("mouseleave", clear);
+        canvas.addEventListener("touchstart", (e) => {
+          if (e.touches[0]) scrub(e.touches[0].clientX);
+        }, { passive: true });
+        canvas.addEventListener("touchmove", (e) => {
+          if (e.touches[0]) scrub(e.touches[0].clientX);
+        }, { passive: true });
+        canvas.addEventListener("touchend", clear);
       }
 
       // =========================================================================
@@ -1067,13 +1311,16 @@
         $("login-error").textContent = "";
         $("pw-input").value = "";
 
-        currentDataset = defaultFallbackDataset();
-        updateUI();
-        loadRange(activeRange);
+        renderPortfolio();
+        renderMarket();
+
+        loadPortfolioRange(pfState.range);
+        loadMarketRange(mkState.range);
 
         if (refreshTimer) clearInterval(refreshTimer);
         refreshTimer = setInterval(() => {
-          if (activeRange === "1D") loadRange("1D", true);
+          if (pfState.range === "1D") loadPortfolioRange("1D", true);
+          if (mkState.range === "1D") loadMarketRange("1D", true);
         }, 60000);
       }
 
@@ -1101,26 +1348,42 @@
         }
       });
 
-      $("ly-ranges").addEventListener("click", (e) => {
+      $("pf-ranges").addEventListener("click", (e) => {
         const btn = e.target.closest(".range-btn");
         if (!btn) return;
         const r = btn.getAttribute("data-range");
-        if (r && r !== activeRange) loadRange(r);
+        if (r && r !== pfState.range) loadPortfolioRange(r);
       });
 
-      const canvas = $("ly-canvas");
-      canvas.addEventListener("mousemove", (e) => scrubAtClientX(e.clientX));
-      canvas.addEventListener("mouseleave", clearScrub);
-      canvas.addEventListener("touchstart", (e) => {
-        if (e.touches[0]) scrubAtClientX(e.touches[0].clientX);
-      }, { passive: true });
-      canvas.addEventListener("touchmove", (e) => {
-        if (e.touches[0]) scrubAtClientX(e.touches[0].clientX);
-      }, { passive: true });
-      canvas.addEventListener("touchend", clearScrub);
+      $("mk-ranges").addEventListener("click", (e) => {
+        const btn = e.target.closest(".range-btn");
+        if (!btn) return;
+        const r = btn.getAttribute("data-range");
+        if (r && r !== mkState.range) loadMarketRange(r);
+      });
+
+      bindChartScrub(
+        "pf-canvas",
+        pfState,
+        renderPortfolioHeader,
+        () => drawLightyearChart("pf-canvas", pfState, "#9aa4f8", "#a6aefb")
+      );
+
+      bindChartScrub(
+        "mk-canvas",
+        mkState,
+        renderMarketHeader,
+        () => {
+          const colors = getMarketColors(mkState.dataset);
+          drawLightyearChart("mk-canvas", mkState, colors.line, colors.dot);
+        }
+      );
 
       window.addEventListener("resize", () => {
-        if (!$("app").classList.contains("hidden")) drawChart();
+        if (!$("app").classList.contains("hidden")) {
+          renderPortfolio();
+          renderMarket();
+        }
       });
 
       if (safeSessionGet(CONFIG.SESSION_KEY) === "1") {
