@@ -324,9 +324,10 @@
     <!-- HEADER BAR -->
     <header class="bg-panel border-b border-wire sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <span class="px-2 py-1 bg-ink text-void text-xs font-bold tracking-widest">VWCE // €30 TRACKER</span>
-          <span class="hidden sm:inline-block px-2 py-1 bg-void border border-wire text-[11px] text-muted">IE00BK5BQT80</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-1 bg-ink text-void text-xs font-bold tracking-widest">VWCE // IE00BK5BQT80</span>
+          <span class="px-2 py-1 bg-void border border-wire text-[11px] font-bold tracking-widest text-gain">LIGHTYEAR</span>
+          <span class="hidden md:inline-block text-[11px] text-muted pl-1">Vanguard FTSE All-World UCITS ETF (EUR)</span>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -357,17 +358,30 @@
             <span class="text-[11px] font-bold uppercase tracking-widest text-muted">CURRENT VALUE</span>
             <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">EUR</span>
           </div>
-          <div id="kpi-current-value" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">€0.00</div>
+          <div id="kpi-current-value" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">€30.00</div>
           <div class="mt-3 pt-2.5 border-t border-wire flex items-center justify-between text-[11px] text-muted">
-            <span>COST BASIS</span>
-            <span id="kpi-cost-basis" class="text-ink">€0.00</span>
+            <span>VWCE PRICE (<span id="kpi-last-updated">2026-12-22</span>)</span>
+            <span id="kpi-current-price" class="text-ink">€169.22</span>
           </div>
         </div>
 
-        <!-- KPI 2: Total Return / P&L -->
+        <!-- KPI 2: Total Invested -->
         <div class="bg-panel border border-wire p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">TOTAL RETURN / P&amp;L</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">TOTAL INVESTED</span>
+            <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">COST BASIS</span>
+          </div>
+          <div id="kpi-cost-basis" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">€30.00</div>
+          <div class="mt-3 pt-2.5 border-t border-wire flex items-center justify-between text-[11px] text-muted">
+            <span>TOTAL FEES</span>
+            <span id="kpi-total-fees" class="text-ink">€0.00</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: Unrealized P&L -->
+        <div class="bg-panel border border-wire p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">UNREALIZED P&amp;L</span>
             <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">EUR / %</span>
           </div>
           <div id="kpi-pnl-eur" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">€0.00</div>
@@ -377,29 +391,16 @@
           </div>
         </div>
 
-        <!-- KPI 3: Total Shares Owned -->
+        <!-- KPI 4: Position Size -->
         <div class="bg-panel border border-wire p-5 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">TOTAL SHARES OWNED</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">POSITION SIZE</span>
             <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">VWCE</span>
           </div>
-          <div id="kpi-shares" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">0.000000</div>
+          <div id="kpi-shares" class="text-xl sm:text-2xl font-bold text-ink tracking-tight">0.177284008</div>
           <div class="mt-3 pt-2.5 border-t border-wire flex items-center justify-between text-[11px] text-muted">
-            <span>AVG BUY PRICE</span>
-            <span id="kpi-avg-price" class="text-ink">€0.00</span>
-          </div>
-        </div>
-
-        <!-- KPI 4: Current VWCE Price -->
-        <div class="bg-panel border border-wire p-5 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">CURRENT VWCE PRICE</span>
-            <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">EUR/SH</span>
-          </div>
-          <div id="kpi-current-price" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">€169,22</div>
-          <div class="mt-3 pt-2.5 border-t border-wire flex items-center justify-between text-[11px] text-muted">
-            <span>LAST UPDATED</span>
-            <span id="kpi-last-updated" class="text-ink">2026-12-22</span>
+            <span>AVG COST</span>
+            <span id="kpi-avg-price" class="text-ink">€169.22/sh</span>
           </div>
         </div>
       </section>
@@ -497,7 +498,7 @@
                   </label>
                   <div class="relative">
                     <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted">€</span>
-                    <input id="snapshot-price" type="number" step="0.01" min="0.01" required placeholder="169,22"
+                    <input id="snapshot-price" type="number" step="0.01" min="0.01" required placeholder="169.22"
                       class="w-full pl-8 pr-3 py-2.5 bg-void border border-wire text-sm text-ink focus:outline-none focus:border-ink" />
                   </div>
                 </div>
@@ -533,7 +534,7 @@
         </div>
 
         <!-- Inline Add Transaction Form -->
-        <form id="tx-form" class="p-4 bg-void border-b border-wire grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+        <form id="tx-form" class="p-4 bg-void border-b border-wire grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
           <div>
             <label for="tx-date" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">DATE</label>
             <input id="tx-date" type="date" required
@@ -550,20 +551,27 @@
           </div>
 
           <div>
-            <label for="tx-amount" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">AMOUNT (€)</label>
+            <label for="tx-amount" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">TOTAL (€)</label>
             <input id="tx-amount" type="number" step="0.01" min="0.01" required placeholder="30.00"
               class="w-full px-2.5 py-2 bg-panel border border-wire text-xs text-ink focus:outline-none focus:border-ink" />
           </div>
 
           <div>
             <label for="tx-price" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">PRICE (€/SH)</label>
-            <input id="tx-price" type="number" step="0.01" min="0.01" required placeholder="169,22"
+            <input id="tx-price" type="number" step="0.01" min="0.01" required placeholder="169.22"
               class="w-full px-2.5 py-2 bg-panel border border-wire text-xs text-ink focus:outline-none focus:border-ink" />
           </div>
 
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">EST. SHARES</div>
-            <div id="tx-est-shares" class="px-2.5 py-2 bg-panel border border-wire text-xs text-muted truncate">0.000000 sh</div>
+            <label for="tx-shares" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">EXACT SHARES</label>
+            <input id="tx-shares" type="number" step="any" min="0.000000001" placeholder="Auto"
+              class="w-full px-2.5 py-2 bg-panel border border-wire text-xs text-ink placeholder-zinc-600 focus:outline-none focus:border-ink" />
+          </div>
+
+          <div>
+            <label for="tx-fee" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">FEE (€)</label>
+            <input id="tx-fee" type="number" step="0.01" min="0" value="0.00"
+              class="w-full px-2.5 py-2 bg-panel border border-wire text-xs text-ink focus:outline-none focus:border-ink" />
           </div>
 
           <div>
@@ -581,9 +589,10 @@
               <tr class="border-b border-wire bg-void text-[10px] font-bold uppercase tracking-widest text-muted">
                 <th class="py-3 px-4">DATE</th>
                 <th class="py-3 px-4">TYPE</th>
-                <th class="py-3 px-4 text-right">AMOUNT (€)</th>
-                <th class="py-3 px-4 text-right">PRICE (€/SH)</th>
                 <th class="py-3 px-4 text-right">SHARES</th>
+                <th class="py-3 px-4 text-right">EXEC PRICE (€)</th>
+                <th class="py-3 px-4 text-right">FEE (€)</th>
+                <th class="py-3 px-4 text-right">TOTAL (€)</th>
                 <th class="py-3 px-4 text-right">ACTION</th>
               </tr>
             </thead>
@@ -603,7 +612,7 @@
         </div>
         <button id="btn-reset-default" type="button"
           class="px-3.5 py-2 bg-void border border-wire text-[11px] font-bold uppercase tracking-wider text-muted hover:border-loss hover:text-loss transition-colors">
-          RESET TO DEFAULT €30
+          RESET TO DEFAULT (€30.00 LIGHTYEAR FILL)
         </button>
       </div>
     </footer>
@@ -614,24 +623,42 @@
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // CONFIGURATION (EDIT BEFORE SELF-HOSTING)
+    // CONFIGURATION (EDIT HERE BEFORE SELF-HOSTING ON GITHUB PAGES)
     // =========================================================================
     const CONFIG = {
       // Optional: Paste a SHA-256 hex hash here (generate one via the PASSWORD / HASH modal).
-      // If left empty, DEFAULT_PASSWORD below will be used.
+      // If left empty, DEFAULT_PASSWORD below will be hashed dynamically at runtime.
       PASSWORD_HASH: "",
 
       // Used only if PASSWORD_HASH is empty and no local browser override is set.
       DEFAULT_PASSWORD: "vwce30",
 
-      // Default seed values for the initial €30 VWCE purchase
-      INITIAL_INVESTMENT_EUR: 30.00,
-      INITIAL_SHARE_PRICE_EUR: 169,22,
-      INITIAL_DATE: "2026-12-22"
+      // Versioned localStorage key (v2 cleanly loads your real Lightyear fill)
+      STORAGE_KEY: "vwce_tracker_state_v2",
+
+      // Your real executed Lightyear trade fill (22. detsember 2026, 15:39)
+      INITIAL_TRADE: {
+        id: "tx-1",
+        date: "2026-12-22",
+        time: "15:39",
+        type: "BUY",
+        ticker: "VWCE",
+        isin: "IE00BK5BQT80",
+        shares: 0.177284008,
+        price: 169.22,
+        total: 30.00,
+        fee: 0.00,
+        note: "Lightyear Market Order (€VWCE)"
+      },
+
+      // Initial VWCE price snapshot matching your execution price
+      INITIAL_SNAPSHOTS: [
+        { date: "2026-12-22", price: 169.22 }
+      ]
     };
 
     // Storage Keys
-    const STORAGE_KEY_DATA = "vwce30_portfolio_v1";
+    const STORAGE_KEY_DATA = CONFIG.STORAGE_KEY;
     const STORAGE_KEY_PASS_OVERRIDE = "vwce30_pass_hash_override";
     const SESSION_KEY_UNLOCKED = "vwce30_session_unlocked";
 
@@ -754,17 +781,68 @@
     // PORTFOLIO STATE & LOCALSTORAGE PERSISTENCE
     // =========================================================================
     function createDefaultState() {
-      const initialShares = Number((CONFIG.INITIAL_INVESTMENT_EUR / CONFIG.INITIAL_SHARE_PRICE_EUR).toFixed(6));
       return {
         transactions: [
-          {
-            id: "seed-1",
-            date: CONFIG.INITIAL_DATE,
-            type: "BUY",
-            amountEur: CONFIG.INITIAL_INVESTMENT_EUR,
-            priceEur: CONFIG.INITIAL_SHARE_PRICE_EUR,
-            shares: initialShares
-          }
+          { ...CONFIG.INITIAL_TRADE }
+        ],
+        snapshots: CONFIG.INITIAL_SNAPSHOTS.map((s) => ({ ...s }))
+      };
+    }
+
+    let state = loadState();
+    let chartMode = "history"; // "history" | "projection"
+    let chartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DATA);
+        if (!raw) {
+          const seeded = createDefaultState();
+          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(seeded));
+          return seeded;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.transactions) || !Array.isArray(parsed.snapshots)) {
+          throw new Error("Invalid schema");
+        }
+        return parsed;
+      } catch (err) {
+        const seeded = createDefaultState();
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(seeded));
+        return seeded;
+      }
+    }
+
+    function saveState() {
+      state.transactions.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      state.snapshots.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(state));
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("storage-status").textContent = `LOCAL STORAGE: SAVED AT ${now} // BROWSER ONLY`;
+    }
+
+    // =========================================================================
+    // UTILITIES (FORMATTERS, TOASTS, CLIPBOARD, CONFIRM MODAL)
+    // =========================================================================
+    function formatEUR(num) {
+      const val = Number(num) || 0;
+      return new Intl.NumberFormat("en-IE", {
+        style: "currency",
+        currency: "EUR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(val);
+    }
+
+    function formatSignedEUR(num) {
+      const val = Number(num) || 0;
+      return (val > 0 ? "+" : "") + formatEUR(val);
+    }
+
+    function formatShares(num) {
+      const val = Number(num) || 0;
+      return val.toFixed(9);
+    }
         ],
         snapshots: [
           {
@@ -896,16 +974,19 @@
     function computeMetrics() {
       let totalShares = 0;
       let costBasis = 0;
+      let totalFees = 0;
 
       for (const tx of state.transactions) {
-        const amt = Number(tx.amountEur) || 0;
+        const total = Number(tx.total ?? tx.amountEur) || 0;
         const sh = Number(tx.shares) || 0;
+        const fee = Number(tx.fee) || 0;
+        totalFees += fee;
         if (tx.type === "SELL") {
           totalShares -= sh;
-          costBasis -= amt;
+          costBasis -= total;
         } else {
           totalShares += sh;
-          costBasis += amt;
+          costBasis += total;
         }
       }
 
@@ -913,10 +994,10 @@
 
       const latestSnap = state.snapshots.length > 0
         ? state.snapshots[state.snapshots.length - 1]
-        : { date: CONFIG.INITIAL_DATE, priceEur: CONFIG.INITIAL_SHARE_PRICE_EUR };
+        : CONFIG.INITIAL_SNAPSHOTS[0];
 
-      const currentPrice = Number(latestSnap.priceEur) || CONFIG.INITIAL_SHARE_PRICE_EUR;
-      const lastUpdated = latestSnap.date || CONFIG.INITIAL_DATE;
+      const currentPrice = Number(latestSnap.price ?? latestSnap.priceEur) || CONFIG.INITIAL_TRADE.price;
+      const lastUpdated = latestSnap.date || CONFIG.INITIAL_TRADE.date;
       const currentValue = totalShares * currentPrice;
       const pnlEur = currentValue - costBasis;
       const pnlPct = costBasis > 0 ? (pnlEur / costBasis) * 100 : 0;
@@ -925,6 +1006,7 @@
       return {
         totalShares,
         costBasis,
+        totalFees,
         currentPrice,
         lastUpdated,
         currentValue,
@@ -939,12 +1021,14 @@
       let cost = 0;
       for (const tx of state.transactions) {
         if ((tx.date || "") <= dateStr) {
+          const total = Number(tx.total ?? tx.amountEur) || 0;
+          const sh = Number(tx.shares) || 0;
           if (tx.type === "SELL") {
-            shares -= Number(tx.shares) || 0;
-            cost -= Number(tx.amountEur) || 0;
+            shares -= sh;
+            cost -= total;
           } else {
-            shares += Number(tx.shares) || 0;
-            cost += Number(tx.amountEur) || 0;
+            shares += sh;
+            cost += total;
           }
         }
       }
@@ -960,8 +1044,9 @@
       // KPIs
       document.getElementById("kpi-current-value").textContent = formatEUR(m.currentValue);
       document.getElementById("kpi-cost-basis").textContent = formatEUR(m.costBasis);
+      document.getElementById("kpi-total-fees").textContent = formatEUR(m.totalFees);
       document.getElementById("kpi-shares").textContent = formatShares(m.totalShares);
-      document.getElementById("kpi-avg-price").textContent = formatEUR(m.avgBuyPrice);
+      document.getElementById("kpi-avg-price").textContent = `${formatEUR(m.avgBuyPrice)}/sh`;
       document.getElementById("kpi-current-price").textContent = formatEUR(m.currentPrice);
       document.getElementById("kpi-last-updated").textContent = m.lastUpdated;
 
@@ -973,10 +1058,10 @@
       pnlEurEl.classList.remove("text-gain", "text-loss", "text-ink");
       pnlPctEl.classList.remove("text-gain", "text-loss", "text-ink");
 
-      if (m.pnlEur > 0.0001) {
+      if (m.pnlEur > 0.005) {
         pnlEurEl.classList.add("text-gain");
         pnlPctEl.classList.add("text-gain");
-      } else if (m.pnlEur < -0.0001) {
+      } else if (m.pnlEur < -0.005) {
         pnlEurEl.classList.add("text-loss");
         pnlPctEl.classList.add("text-loss");
       } else {
@@ -1010,7 +1095,7 @@
       if (state.transactions.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="6" class="py-8 px-4 text-center text-muted">
+            <td colspan="7" class="py-8 px-4 text-center text-muted">
               NO TRANSACTIONS RECORDED.
             </td>
           </tr>
@@ -1021,18 +1106,24 @@
       const reversed = [...state.transactions].reverse();
       for (const tx of reversed) {
         const isSell = tx.type === "SELL";
+        const total = Number(tx.total ?? tx.amountEur) || 0;
+        const price = Number(tx.price ?? tx.priceEur) || 0;
+        const fee = Number(tx.fee) || 0;
+        const dateLabel = tx.time ? `${tx.date} ${tx.time}` : tx.date;
+
         const tr = document.createElement("tr");
         tr.className = "hover:bg-elevated transition-colors";
         tr.innerHTML = `
-          <td class="py-3 px-4 text-ink whitespace-nowrap">${tx.date}</td>
+          <td class="py-3 px-4 text-ink whitespace-nowrap">${dateLabel}</td>
           <td class="py-3 px-4 whitespace-nowrap">
             <span class="px-1.5 py-0.5 text-[10px] font-bold border ${isSell ? "border-loss text-loss" : "border-gain text-gain"}">
               ${tx.type}
             </span>
           </td>
-          <td class="py-3 px-4 text-right text-ink whitespace-nowrap">${formatEUR(tx.amountEur)}</td>
-          <td class="py-3 px-4 text-right text-muted whitespace-nowrap">${formatEUR(tx.priceEur)}/sh</td>
-          <td class="py-3 px-4 text-right text-ink whitespace-nowrap">${isSell ? "-" : ""}${formatShares(tx.shares)} sh</td>
+          <td class="py-3 px-4 text-right text-ink whitespace-nowrap">${isSell ? "-" : ""}${formatShares(tx.shares)}</td>
+          <td class="py-3 px-4 text-right text-muted whitespace-nowrap">${formatEUR(price)}</td>
+          <td class="py-3 px-4 text-right text-muted whitespace-nowrap">${formatEUR(fee)}</td>
+          <td class="py-3 px-4 text-right text-ink whitespace-nowrap">${formatEUR(total)}</td>
           <td class="py-3 px-4 text-right whitespace-nowrap">
             <button data-del-tx="${tx.id}" class="btn-del-tx px-2 py-1 bg-void border border-wire text-[10px] font-bold uppercase text-muted hover:border-loss hover:text-loss transition-colors">
               DEL
@@ -1068,33 +1159,20 @@
       if (chartMode === "history") {
         const snaps = state.snapshots.length > 0
           ? state.snapshots
-          : [{ date: CONFIG.INITIAL_DATE, priceEur: CONFIG.INITIAL_SHARE_PRICE_EUR }];
+          : CONFIG.INITIAL_SNAPSHOTS;
 
         labels = snaps.map((s) => s.date);
         const valuePoints = snaps.map((s) => {
           const h = getHoldingsAtDate(s.date);
-          return Number((h.shares * Number(s.priceEur)).toFixed(2));
+          const p = Number(s.price ?? s.priceEur) || 0;
+          return Number((h.shares * p).toFixed(2));
         });
         const costPoints = snaps.map((s) => {
           const h = getHoldingsAtDate(s.date);
           return Number(h.cost.toFixed(2));
         });
 
-        const lineColor = metrics.pnlEur > 0.0001 ? "#22c55e" : metrics.pnlEur < -0.0001 ? "#ef4444" : "#f4f4f5";
-
-        datasets = [
-          {
-            label: "Portfolio Value (€)",
-            data: valuePoints,
-            borderColor: lineColor,
-            backgroundColor: "transparent",
-            borderWidth: 2,
-            pointRadius: valuePoints.length > 20 ? 2 : 4,
-            pointBackgroundColor: "#0b0b0c",
-            pointBorderColor: lineColor,
-            pointBorderWidth: 2,
-            tension: 0
-          },
+        const lineColor = metrics.pnlEur > 0.005 ? "#22c55e" : metrics.pnlEur < -0.005 ? "#ef4444" : "#f4f4f5";
           {
             label: "Cost Basis (€)",
             data: costPoints,
@@ -1111,7 +1189,7 @@
         const years = parseInt(document.getElementById("proj-years").value, 10) || 15;
         const rate = (parseFloat(document.getElementById("proj-rate").value) || 7) / 100;
         const monthly = Math.max(0, parseFloat(document.getElementById("proj-monthly").value) || 0);
-        const startPrincipal = metrics.currentValue > 0 ? metrics.currentValue : CONFIG.INITIAL_INVESTMENT_EUR;
+        const startPrincipal = metrics.currentValue > 0 ? metrics.currentValue : CONFIG.INITIAL_TRADE.total;
 
         document.getElementById("proj-years-label").textContent = `${years} ${years === 1 ? "YR" : "YRS"}`;
         document.getElementById("proj-rate-label").textContent = `${(rate * 100).toFixed(1)}%`;
@@ -1311,74 +1389,83 @@
     // Record Price Snapshot
     document.getElementById("price-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const priceEur = parseFloat(document.getElementById("snapshot-price").value);
+      const price = parseFloat(document.getElementById("snapshot-price").value);
       const date = document.getElementById("snapshot-date").value || getTodayISO();
-      if (isNaN(priceEur) || priceEur <= 0) {
+      if (isNaN(price) || price <= 0) {
         showToast("ENTER A VALID PRICE IN EUR", "error");
         return;
       }
-      // Update existing snapshot for same date, or push new
       const existingIdx = state.snapshots.findIndex((s) => s.date === date);
       if (existingIdx >= 0) {
-        state.snapshots[existingIdx].priceEur = priceEur;
+        state.snapshots[existingIdx].price = price;
       } else {
-        state.snapshots.push({ date, priceEur });
+        state.snapshots.push({ date, price });
       }
       saveState();
       renderAll();
-      showToast(`SNAPSHOT RECORDED: ${formatEUR(priceEur)} (${date})`, "success");
+      showToast(`SNAPSHOT RECORDED: ${formatEUR(price)} (${date})`, "success");
     });
 
-    // Estimate Shares on Transaction Form
-    function updateEstShares() {
+    // Auto-calculate Exact Shares from Total & Price
+    function autoCalcShares() {
       const amt = parseFloat(document.getElementById("tx-amount").value) || 0;
       const prc = parseFloat(document.getElementById("tx-price").value) || 0;
-      const sh = prc > 0 ? amt / prc : 0;
-      document.getElementById("tx-est-shares").textContent = `${sh.toFixed(6)} sh`;
+      const sharesInput = document.getElementById("tx-shares");
+      if (amt > 0 && prc > 0) {
+        sharesInput.value = (amt / prc).toFixed(9);
+      }
     }
-    document.getElementById("tx-amount").addEventListener("input", updateEstShares);
-    document.getElementById("tx-price").addEventListener("input", updateEstShares);
+    document.getElementById("tx-amount").addEventListener("input", autoCalcShares);
+    document.getElementById("tx-price").addEventListener("input", autoCalcShares);
 
     // Log Transaction
     document.getElementById("tx-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const date = document.getElementById("tx-date").value || getTodayISO();
       const type = document.getElementById("tx-type").value;
-      const amountEur = parseFloat(document.getElementById("tx-amount").value);
-      const priceEur = parseFloat(document.getElementById("tx-price").value);
+      const total = parseFloat(document.getElementById("tx-amount").value);
+      const price = parseFloat(document.getElementById("tx-price").value);
+      const fee = Math.max(0, parseFloat(document.getElementById("tx-fee").value) || 0);
+      let shares = parseFloat(document.getElementById("tx-shares").value);
 
-      if (isNaN(amountEur) || amountEur <= 0 || isNaN(priceEur) || priceEur <= 0) {
-        showToast("ENTER VALID AMOUNT & PRICE", "error");
+      if (isNaN(total) || total <= 0 || isNaN(price) || price <= 0) {
+        showToast("ENTER VALID TOTAL & PRICE", "error");
         return;
       }
+      if (isNaN(shares) || shares <= 0) {
+        shares = Number((total / price).toFixed(9));
+      }
 
-      const shares = Number((amountEur / priceEur).toFixed(6));
       state.transactions.push({
         id: "tx-" + Date.now(),
         date,
         type,
-        amountEur,
-        priceEur,
-        shares
+        ticker: "VWCE",
+        isin: "IE00BK5BQT80",
+        shares,
+        price,
+        total,
+        fee
       });
 
       saveState();
       document.getElementById("tx-amount").value = "";
-      updateEstShares();
+      document.getElementById("tx-shares").value = "";
+      document.getElementById("tx-fee").value = "0.00";
       renderAll();
-      showToast(`LOGGED ${type} ${shares.toFixed(6)} VWCE`, "success");
+      showToast(`LOGGED ${type} ${shares.toFixed(9)} VWCE`, "success");
     });
 
-    // Reset to Default €30
+    // Reset to Default (€30.00 Lightyear Fill)
     document.getElementById("btn-reset-default").addEventListener("click", () => {
       openConfirmModal(
-        "RESET TO DEFAULT €30",
-        "This will erase all local transactions and price snapshots, restoring the initial €30.00 VWCE purchase at €169,22 on 2026-12-22.",
+        "RESET TO DEFAULT (€30.00 LIGHTYEAR FILL)",
+        "This will erase all local transactions and price snapshots, restoring your executed Lightyear fill (0.177284008 VWCE at €169.22 on 2026-12-22).",
         () => {
           state = createDefaultState();
           saveState();
           renderAll();
-          showToast("PORTFOLIO RESET TO DEFAULT €30", "success");
+          showToast("PORTFOLIO RESET TO LIGHTYEAR FILL", "success");
         }
       );
     });
