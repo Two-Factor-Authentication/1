@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VWCE // €30 TRACKER</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts: JetBrains Mono & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            void: '#0b0b0c',
+            panel: '#141416',
+            elevated: '#1c1c1f',
+            wire: '#2e2e32',
+            muted: '#8e8e93',
+            ink: '#f4f4f5',
+            gain: '#22c55e',
+            loss: '#ef4444',
+          },
+          borderRadius: {
+            none: '0px',
+            DEFAULT: '0px',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Strict Brutalist 0px Border-Radius Enforcement */
+    *, *::before, *::after {
+      border-radius: 0px !important;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #0b0b0c;
+      color: #f4f4f5;
+      font-family: 'JetBrains Mono', monospace;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Monochrome Sharp Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0c;
+      border-left: 1px solid #2e2e32;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e2e32;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #4a4a52;
+    }
+
+    /* Brutalist Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #2e2e32;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      background: #f4f4f5;
+      border: 1px solid #0b0b0c;
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      background: #f4f4f5;
+      border: 1px solid #0b0b0c;
+      cursor: pointer;
+    }
+
+    /* Hide number input spinners */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Subtle Structural Grid for Lock Screen */
+    .brutalist-grid {
+      background-image:
+        linear-gradient(to right, #161619 1px, transparent 1px),
+        linear-gradient(to bottom, #161619 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-void text-ink selection:bg-ink selection:text-void">
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION CONTAINER                                          -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIRMATION MODAL (NO alert()/confirm())                             -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+    <div class="bg-panel border border-wire w-full max-w-md p-6">
+      <div class="flex items-center justify-between border-b border-wire pb-3 mb-4">
+        <h3 id="confirm-title" class="text-xs font-bold uppercase tracking-widest text-ink">CONFIRM ACTION</h3>
+        <span class="text-[11px] text-muted">[SYS]</span>
+      </div>
+      <p id="confirm-message" class="text-xs text-muted mb-6 leading-relaxed font-sans"></p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="confirm-cancel-btn" type="button"
+          class="px-4 py-2.5 text-xs font-bold uppercase tracking-wider bg-elevated border border-wire text-ink hover:bg-wire transition-colors">
+          CANCEL
+        </button>
+        <button id="confirm-ok-btn" type="button"
+          class="px-4 py-2.5 text-xs font-bold uppercase tracking-wider bg-loss border border-loss text-white hover:bg-red-600 transition-colors">
+          CONFIRM
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PASSWORD / HASH MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="password-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+    <div class="bg-panel border border-wire w-full max-w-lg">
+      <div class="px-6 py-4 bg-elevated border-b border-wire flex items-center justify-between">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-ink">PASSWORD / HASH GENERATOR</h3>
+          <p class="text-[11px] text-muted mt-0.5">Generate a SHA-256 hash for static hosting or apply locally</p>
+        </div>
+        <button id="close-password-modal" type="button"
+          class="px-2.5 py-1 bg-void border border-wire text-xs text-muted hover:text-ink hover:border-ink transition-colors">
+          ESC
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- New Password Input -->
+        <div>
+          <label for="new-pass-input" class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-2">
+            New Password
+          </label>
+          <input id="new-pass-input" type="text" autocomplete="off" placeholder="Enter new password..."
+            class="w-full px-3 py-2.5 bg-void border border-wire text-sm text-ink placeholder-zinc-600 focus:outline-none focus:border-ink" />
+        </div>
+
+        <!-- Generated SHA-256 Hash Output -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label for="generated-hash-output" class="text-[11px] font-bold uppercase tracking-widest text-muted">
+              SHA-256 Hex Hash
+            </label>
+            <button id="btn-copy-hash" type="button"
+              class="px-2.5 py-1 bg-elevated border border-wire text-[10px] font-bold uppercase tracking-widest text-ink hover:bg-ink hover:text-void transition-colors">
+              COPY HASH
+            </button>
+          </div>
+          <textarea id="generated-hash-output" rows="2" readonly placeholder="Type a password above to compute SHA-256..."
+            class="w-full px-3 py-2 bg-void border border-wire text-xs text-gain break-all focus:outline-none resize-none"></textarea>
+          <p class="text-[11px] text-muted mt-1.5 font-sans">
+            For self-hosting: paste this hash into <code class="text-ink bg-elevated px-1">CONFIG.PASSWORD_HASH</code> at the top of <code class="text-ink bg-elevated px-1">index.html</code>.
+          </p>
+        </div>
+
+        <!-- Local Override Actions -->
+        <div class="pt-4 border-t border-wire flex flex-col sm:flex-row gap-3">
+          <button id="btn-apply-local-pass" type="button"
+            class="flex-1 py-2.5 bg-ink text-void text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors border border-ink">
+            APPLY LOCALLY (THIS BROWSER)
+          </button>
+          <button id="btn-clear-local-pass" type="button"
+            class="px-4 py-2.5 bg-void border border-wire text-xs font-bold uppercase tracking-widest text-muted hover:border-loss hover:text-loss transition-colors">
+            CLEAR OVERRIDE
+          </button>
+        </div>
+
+        <div id="pass-status-note" class="text-[11px] text-muted bg-void border border-wire px-3 py-2">
+          ACTIVE SOURCE: —
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- EXPORT / IMPORT MODAL                                                 -->
+  <!-- ===================================================================== -->
+  <div id="data-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4">
+    <div class="bg-panel border border-wire w-full max-w-lg">
+      <div class="px-6 py-4 bg-elevated border-b border-wire flex items-center justify-between">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-ink">EXPORT / IMPORT PORTFOLIO JSON</h3>
+          <p class="text-[11px] text-muted mt-0.5">Backup or transfer your local ledger between devices</p>
+        </div>
+        <button id="close-data-modal" type="button"
+          class="px-2.5 py-1 bg-void border border-wire text-xs text-muted hover:text-ink hover:border-ink transition-colors">
+          ESC
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Export Section -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="btn-download-json" type="button"
+            class="flex-1 py-2.5 bg-ink text-void text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors border border-ink">
+            DOWNLOAD .JSON BACKUP
+          </button>
+          <button id="btn-copy-json" type="button"
+            class="px-4 py-2.5 bg-elevated border border-wire text-xs font-bold uppercase tracking-widest text-ink hover:border-ink transition-colors">
+            COPY JSON
+          </button>
+        </div>
+
+        <!-- Import Section -->
+        <div class="pt-4 border-t border-wire space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="import-json-textarea" class="text-[11px] font-bold uppercase tracking-widest text-muted">
+              Restore from JSON
+            </label>
+            <label class="cursor-pointer px-2.5 py-1 bg-elevated border border-wire text-[10px] font-bold uppercase tracking-widest text-ink hover:border-ink transition-colors">
+              UPLOAD FILE
+              <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+          </div>
+          <textarea id="import-json-textarea" rows="5" placeholder='Paste exported JSON here...'
+            class="w-full px-3 py-2 bg-void border border-wire text-xs text-ink placeholder-zinc-600 focus:outline-none focus:border-ink resize-y"></textarea>
+          <div id="import-error" class="hidden text-xs text-loss border border-loss bg-void px-3 py-2"></div>
+          <button id="btn-import-json" type="button"
+            class="w-full py-2.5 bg-elevated border border-ink text-ink text-xs font-bold uppercase tracking-widest hover:bg-ink hover:text-void transition-colors">
+            IMPORT &amp; OVERWRITE LEDGER
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. PASSWORD-ONLY LOCK SCREEN (NO ACCOUNTS)                            -->
+  <!-- ===================================================================== -->
+  <section id="lock-screen" class="min-h-screen brutalist-grid flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-panel border border-wire">
+      <!-- Minimal Header -->
+      <div class="p-6 bg-elevated border-b border-wire">
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-2 py-0.5 bg-ink text-void text-xs font-bold tracking-widest">VWCE // €30 TRACKER</span>
+          <span class="text-[11px] text-muted">LOCKED</span>
+        </div>
+        <div class="text-xs text-muted tracking-wider">ISIN IE00BK5BQT80</div>
+      </div>
+
+      <!-- Password Form -->
+      <form id="unlock-form" class="p-6 space-y-4">
+        <div>
+          <label for="lock-password-input" class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-2">
+            ACCESS PASSWORD
+          </label>
+          <div class="relative flex">
+            <input id="lock-password-input" type="password" required autofocus autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full px-3 py-3 bg-void border border-wire text-sm text-ink placeholder-zinc-600 focus:outline-none focus:border-ink" />
+            <button id="toggle-lock-pass" type="button" aria-label="Show or hide password"
+              class="px-3.5 bg-elevated border-y border-r border-wire text-[11px] font-bold uppercase tracking-wider text-muted hover:text-ink transition-colors shrink-0">
+              SHOW
+            </button>
+          </div>
+        </div>
+
+        <!-- Stark Inline Error -->
+        <div id="lock-error" class="hidden px-3 py-2.5 bg-void border border-loss text-loss text-xs font-bold uppercase tracking-wider">
+          ACCESS DENIED // INVALID PASSWORD
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 bg-ink text-void text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors border border-ink">
+          UNLOCK
+        </button>
+      </form>
+
+      <div class="px-6 py-3 bg-void border-t border-wire flex items-center justify-between text-[11px] text-muted">
+        <span>LOCAL STORAGE LEDGER</span>
+        <span>ZERO-BACKEND</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN DASHBOARD                                                     -->
+  <!-- ===================================================================== -->
+  <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
+
+    <!-- HEADER BAR -->
+    <header class="bg-panel border-b border-wire sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="px-2 py-1 bg-ink text-void text-xs font-bold tracking-widest">VWCE // €30 TRACKER</span>
+          <span class="hidden sm:inline-block px-2 py-1 bg-void border border-wire text-[11px] text-muted">IE00BK5BQT80</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-open-password" type="button"
+            class="px-3 py-1.5 bg-elevated border border-wire text-[11px] font-bold uppercase tracking-wider text-ink hover:border-ink transition-colors">
+            PASSWORD / HASH
+          </button>
+          <button id="btn-open-data" type="button"
+            class="px-3 py-1.5 bg-elevated border border-wire text-[11px] font-bold uppercase tracking-wider text-ink hover:border-ink transition-colors">
+            EXPORT / IMPORT
+          </button>
+          <button id="btn-lock" type="button"
+            class="px-3 py-1.5 bg-void border border-wire text-[11px] font-bold uppercase tracking-wider text-muted hover:border-loss hover:text-loss transition-colors">
+            LOCK
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+      <!-- 4-CARD KPI GRID -->
+      <section aria-label="Portfolio KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- KPI 1: Current Value -->
+        <div class="bg-panel border border-wire p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">CURRENT VALUE</span>
+            <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">EUR</span>
+          </div>
+          <div id="kpi-current-value" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">€0.00</div>
+          <div class="mt-3 pt-2.5 border-t border-wire flex items-center justify-between text-[11px] text-muted">
+            <span>COST BASIS</span>
+            <span id="kpi-cost-basis" class="text-ink">€0.00</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Total Return / P&L -->
+        <div class="bg-panel border border-wire p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">TOTAL RETURN / P&amp;L</span>
+            <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">EUR / %</span>
+          </div>
+          <div id="kpi-pnl-eur" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">€0.00</div>
+          <div class="mt-3 pt-2.5 border-t border-wire flex items-center justify-between text-[11px] text-muted">
+            <span>RETURN %</span>
+            <span id="kpi-pnl-pct" class="font-bold text-ink">0.00%</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: Total Shares Owned -->
+        <div class="bg-panel border border-wire p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">TOTAL SHARES OWNED</span>
+            <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">VWCE</span>
+          </div>
+          <div id="kpi-shares" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">0.000000</div>
+          <div class="mt-3 pt-2.5 border-t border-wire flex items-center justify-between text-[11px] text-muted">
+            <span>AVG BUY PRICE</span>
+            <span id="kpi-avg-price" class="text-ink">€0.00</span>
+          </div>
+        </div>
+
+        <!-- KPI 4: Current VWCE Price -->
+        <div class="bg-panel border border-wire p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-muted">CURRENT VWCE PRICE</span>
+            <span class="text-[10px] text-muted border border-wire px-1.5 py-0.5">EUR/SH</span>
+          </div>
+          <div id="kpi-current-price" class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">€169.53</div>
+          <div class="mt-3 pt-2.5 border-t border-wire flex items-center justify-between text-[11px] text-muted">
+            <span>LAST UPDATED</span>
+            <span id="kpi-last-updated" class="text-ink">2026-12-22</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHART + UPDATE PRICE SNAPSHOT -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- CHART.JS PANEL (2 COLS) -->
+        <div class="lg:col-span-2 bg-panel border border-wire flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-wire">
+            <div class="px-5 py-3.5">
+              <h2 class="text-xs font-bold uppercase tracking-widest text-ink">PERFORMANCE CHART</h2>
+              <p id="chart-subtitle" class="text-[11px] text-muted mt-0.5">Portfolio value vs. cost basis across recorded snapshots</p>
+            </div>
+            <div class="flex border-t sm:border-t-0 sm:border-l border-wire">
+              <button id="tab-chart-history" type="button"
+                class="flex-1 sm:flex-none px-4 py-3 text-[11px] font-bold uppercase tracking-widest bg-elevated text-ink border-r border-wire transition-colors">
+                HISTORY
+              </button>
+              <button id="tab-chart-projection" type="button"
+                class="flex-1 sm:flex-none px-4 py-3 text-[11px] font-bold uppercase tracking-widest bg-void text-muted hover:text-ink transition-colors">
+                PROJECTION
+              </button>
+            </div>
+          </div>
+
+          <!-- Projection Controls -->
+          <div id="projection-controls" class="hidden p-4 bg-void border-b border-wire grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-muted mb-2">
+                <span>YEARS</span>
+                <span id="proj-years-label" class="text-ink font-bold">15 YRS</span>
+              </div>
+              <input id="proj-years" type="range" min="1" max="30" value="15" step="1" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-muted mb-2">
+                <span>ANNUAL RETURN</span>
+                <span id="proj-rate-label" class="text-gain font-bold">7.0%</span>
+              </div>
+              <input id="proj-rate" type="range" min="1" max="15" value="7" step="0.5" />
+            </div>
+
+            <div>
+              <label for="proj-monthly" class="block text-[11px] uppercase tracking-wider text-muted mb-1.5">MONTHLY ADD (€)</label>
+              <input id="proj-monthly" type="number" min="0" step="10" value="0"
+                class="w-full px-2.5 py-1 bg-panel border border-wire text-xs text-ink focus:outline-none focus:border-ink" />
+            </div>
+          </div>
+
+          <!-- Projection Summary Strip -->
+          <div id="projection-summary" class="hidden px-5 py-2.5 bg-elevated border-b border-wire flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-muted">PROJECTED: <strong id="proj-final-val" class="text-gain">€0.00</strong></span>
+            <span class="text-muted">CONTRIBUTED: <strong id="proj-contrib-val" class="text-ink">€0.00</strong></span>
+            <span class="text-muted">COMPOUND GAIN: <strong id="proj-gain-val" class="text-gain">€0.00</strong></span>
+          </div>
+
+          <!-- Canvas Wrapper -->
+          <div class="p-4 sm:p-5 flex-1 min-h-[280px] sm:min-h-[320px] relative">
+            <canvas id="portfolio-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- UPDATE PRICE SNAPSHOT PANEL (1 COL) -->
+        <div class="bg-panel border border-wire flex flex-col justify-between">
+          <div>
+            <div class="px-5 py-3.5 bg-elevated border-b border-wire flex items-center justify-between">
+              <h2 class="text-xs font-bold uppercase tracking-widest text-ink">UPDATE PRICE SNAPSHOT</h2>
+              <span class="text-[10px] text-muted">XETRA</span>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <p class="text-xs text-muted leading-relaxed font-sans">
+                Check the latest VWCE quote below and record a price snapshot to update your P&amp;L and history chart.
+              </p>
+
+              <!-- External Reference Links -->
+              <div class="grid grid-cols-2 gap-2">
+                <a href="https://finance.yahoo.com/quote/VWCE.DE/" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-2 bg-void border border-wire text-[11px] text-ink hover:border-ink transition-colors text-center">
+                  YAHOO FINANCE ↗
+                </a>
+                <a href="https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80" target="_blank" rel="noopener noreferrer"
+                  class="px-3 py-2 bg-void border border-wire text-[11px] text-ink hover:border-ink transition-colors text-center">
+                  JUSTETF ↗
+                </a>
+              </div>
+
+              <!-- Price Snapshot Form -->
+              <form id="price-form" class="space-y-3 pt-3 border-t border-wire">
+                <div>
+                  <label for="snapshot-price" class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-1.5">
+                    VWCE PRICE (€)
+                  </label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted">€</span>
+                    <input id="snapshot-price" type="number" step="0.01" min="0.01" required placeholder="169.53"
+                      class="w-full pl-8 pr-3 py-2.5 bg-void border border-wire text-sm text-ink focus:outline-none focus:border-ink" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="snapshot-date" class="block text-[11px] font-bold uppercase tracking-widest text-muted mb-1.5">
+                    DATE
+                  </label>
+                  <input id="snapshot-date" type="date" required
+                    class="w-full px-3 py-2.5 bg-void border border-wire text-sm text-ink focus:outline-none focus:border-ink" />
+                </div>
+
+                <button type="submit"
+                  class="w-full py-3 bg-ink text-void text-xs font-bold uppercase tracking-widest hover:bg-white transition-colors border border-ink">
+                  RECORD PRICE
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 bg-void border-t border-wire flex items-center justify-between text-[11px] text-muted">
+            <span>RECORDED SNAPSHOTS</span>
+            <span id="snapshot-count" class="text-ink">1</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSACTION LEDGER -->
+      <section class="bg-panel border border-wire">
+        <div class="px-5 py-3.5 bg-elevated border-b border-wire flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xs font-bold uppercase tracking-widest text-ink">TRANSACTION LEDGER</h2>
+          <span id="tx-count-badge" class="text-[11px] text-muted">1 ENTRY</span>
+        </div>
+
+        <!-- Inline Add Transaction Form -->
+        <form id="tx-form" class="p-4 bg-void border-b border-wire grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+          <div>
+            <label for="tx-date" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">DATE</label>
+            <input id="tx-date" type="date" required
+              class="w-full px-2.5 py-2 bg-panel border border-wire text-xs text-ink focus:outline-none focus:border-ink" />
+          </div>
+
+          <div>
+            <label for="tx-type" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">TYPE</label>
+            <select id="tx-type"
+              class="w-full px-2.5 py-2 bg-panel border border-wire text-xs text-ink focus:outline-none focus:border-ink">
+              <option value="BUY">BUY</option>
+              <option value="SELL">SELL</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="tx-amount" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">AMOUNT (€)</label>
+            <input id="tx-amount" type="number" step="0.01" min="0.01" required placeholder="30.00"
+              class="w-full px-2.5 py-2 bg-panel border border-wire text-xs text-ink focus:outline-none focus:border-ink" />
+          </div>
+
+          <div>
+            <label for="tx-price" class="block text-[10px] font-bold uppercase tracking-widest text-muted mb-1">PRICE (€/SH)</label>
+            <input id="tx-price" type="number" step="0.01" min="0.01" required placeholder="169.53"
+              class="w-full px-2.5 py-2 bg-panel border border-wire text-xs text-ink focus:outline-none focus:border-ink" />
+          </div>
+
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-muted mb-1">EST. SHARES</div>
+            <div id="tx-est-shares" class="px-2.5 py-2 bg-panel border border-wire text-xs text-muted truncate">0.000000 sh</div>
+          </div>
+
+          <div>
+            <button type="submit"
+              class="w-full py-2 px-3 bg-elevated border border-ink text-ink text-xs font-bold uppercase tracking-widest hover:bg-ink hover:text-void transition-colors">
+              + LOG TX
+            </button>
+          </div>
+        </form>
+
+        <!-- Ledger Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-wire bg-void text-[10px] font-bold uppercase tracking-widest text-muted">
+                <th class="py-3 px-4">DATE</th>
+                <th class="py-3 px-4">TYPE</th>
+                <th class="py-3 px-4 text-right">AMOUNT (€)</th>
+                <th class="py-3 px-4 text-right">PRICE (€/SH)</th>
+                <th class="py-3 px-4 text-right">SHARES</th>
+                <th class="py-3 px-4 text-right">ACTION</th>
+              </tr>
+            </thead>
+            <tbody id="tx-table-body" class="divide-y divide-wire text-xs">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-panel border-t border-wire mt-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div id="storage-status" class="text-[11px] text-muted text-center sm:text-left">
+          LOCAL STORAGE: SYNCED // DATA STORED ONLY IN THIS BROWSER
+        </div>
+        <button id="btn-reset-default" type="button"
+          class="px-3.5 py-2 bg-void border border-wire text-[11px] font-bold uppercase tracking-wider text-muted hover:border-loss hover:text-loss transition-colors">
+          RESET TO DEFAULT €30
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- STANDALONE ZERO-BACKEND APPLICATION SCRIPT                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION (EDIT BEFORE SELF-HOSTING)
+    // =========================================================================
+    const CONFIG = {
+      // Optional: Paste a SHA-256 hex hash here (generate one via the PASSWORD / HASH modal).
+      // If left empty, DEFAULT_PASSWORD below will be used.
+      PASSWORD_HASH: "",
+
+      // Used only if PASSWORD_HASH is empty and no local browser override is set.
+      DEFAULT_PASSWORD: "vwce30",
+
+      // Default seed values for the initial €30 VWCE purchase
+      INITIAL_INVESTMENT_EUR: 30.00,
+      INITIAL_SHARE_PRICE_EUR: 169.53,
+      INITIAL_DATE: "2026-12-22"
+    };
+
+    // Storage Keys
+    const STORAGE_KEY_DATA = "vwce30_portfolio_v1";
+    const STORAGE_KEY_PASS_OVERRIDE = "vwce30_pass_hash_override";
+    const SESSION_KEY_UNLOCKED = "vwce30_session_unlocked";
+
+    // =========================================================================
+    // SHA-256 HASHING (WebCrypto + Pure-JS Fallback for file:// or HTTP)
+    // =========================================================================
+    function sha256PureJS(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      const lengthProperty = "length";
+      let i, j;
+      let result = "";
+
+      const words = [];
+      const asciiBitLength = ascii[lengthProperty] * 8;
+
+      let hash = (sha256PureJS.h = sha256PureJS.h || []);
+      const k = (sha256PureJS.k = sha256PureJS.k || []);
+      let primeCounter = k[lengthProperty];
+
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) {
+            isComposite[i] = candidate;
+          }
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += "\x80";
+      while ((ascii[lengthProperty] % 64) - 56) ascii += "\x00";
+      for (i = 0; i < ascii[lengthProperty]; i++) {
+        j = ascii.charCodeAt(i);
+        if (j >> 8) return "";
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words[lengthProperty]] = (asciiBitLength / maxWord) | 0;
+      words[words[lengthProperty]] = asciiBitLength;
+
+      for (j = 0; j < words[lengthProperty]; ) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash;
+        hash = hash.slice(0, 8);
+
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+
+        for (i = 0; i < 8; i++) {
+          hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+      }
+
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? 0 : "") + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function sha256Hex(message) {
+      const utf8Bytes = new TextEncoder().encode(message);
+      if (window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === "function") {
+        try {
+          const hashBuffer = await window.crypto.subtle.digest("SHA-256", utf8Bytes);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+        } catch (e) {
+          // Fallback below
+        }
+      }
+      // Convert UTF-8 bytes to binary string for pure-JS SHA-256
+      let binStr = "";
+      for (let i = 0; i < utf8Bytes.length; i++) {
+        binStr += String.fromCharCode(utf8Bytes[i]);
+      }
+      return sha256PureJS(binStr);
+    }
+
+    async function getActivePasswordHash() {
+      const localOverride = localStorage.getItem(STORAGE_KEY_PASS_OVERRIDE);
+      if (localOverride && localOverride.trim().length === 64) {
+        return { hash: localOverride.trim().toLowerCase(), source: "LOCAL BROWSER OVERRIDE" };
+      }
+      if (CONFIG.PASSWORD_HASH && CONFIG.PASSWORD_HASH.trim().length === 64) {
+        return { hash: CONFIG.PASSWORD_HASH.trim().toLowerCase(), source: "CONFIG.PASSWORD_HASH" };
+      }
+      const defaultHash = await sha256Hex(CONFIG.DEFAULT_PASSWORD);
+      return { hash: defaultHash, source: `CONFIG.DEFAULT_PASSWORD ("${CONFIG.DEFAULT_PASSWORD}")` };
+    }
+
+    // =========================================================================
+    // PORTFOLIO STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    function createDefaultState() {
+      const initialShares = Number((CONFIG.INITIAL_INVESTMENT_EUR / CONFIG.INITIAL_SHARE_PRICE_EUR).toFixed(6));
+      return {
+        transactions: [
+          {
+            id: "seed-1",
+            date: CONFIG.INITIAL_DATE,
+            type: "BUY",
+            amountEur: CONFIG.INITIAL_INVESTMENT_EUR,
+            priceEur: CONFIG.INITIAL_SHARE_PRICE_EUR,
+            shares: initialShares
+          }
+        ],
+        snapshots: [
+          {
+            date: CONFIG.INITIAL_DATE,
+            priceEur: CONFIG.INITIAL_SHARE_PRICE_EUR
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let chartMode = "history"; // "history" | "projection"
+    let chartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_DATA);
+        if (!raw) {
+          const seeded = createDefaultState();
+          localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(seeded));
+          return seeded;
+        }
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.transactions) || !Array.isArray(parsed.snapshots)) {
+          throw new Error("Invalid schema");
+        }
+        return parsed;
+      } catch (err) {
+        const seeded = createDefaultState();
+        localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(seeded));
+        return seeded;
+      }
+    }
+
+    function saveState() {
+      // Sort chronologically
+      state.transactions.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      state.snapshots.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      localStorage.setItem(STORAGE_KEY_DATA, JSON.stringify(state));
+      const now = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("storage-status").textContent = `LOCAL STORAGE: SAVED AT ${now} // BROWSER ONLY`;
+    }
+
+    // =========================================================================
+    // UTILITIES (FORMATTERS, TOASTS, CLIPBOARD, CONFIRM MODAL)
+    // =========================================================================
+    function formatEUR(num) {
+      const val = Number(num) || 0;
+      return new Intl.NumberFormat("en-IE", {
+        style: "currency",
+        currency: "EUR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(val);
+    }
+
+    function formatSignedEUR(num) {
+      const val = Number(num) || 0;
+      return (val > 0 ? "+" : "") + formatEUR(val);
+    }
+
+    function formatShares(num) {
+      return (Number(num) || 0).toFixed(6);
+    }
+
+    function getTodayISO() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function showToast(msg, type = "info") {
+      const container = document.getElementById("toast-container");
+      const el = document.createElement("div");
+      const colorClass =
+        type === "error"
+          ? "border-loss text-loss"
+          : type === "success"
+          ? "border-gain text-gain"
+          : "border-ink text-ink";
+      el.className = `pointer-events-auto bg-panel border ${colorClass} px-4 py-3 text-xs shadow-lg`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("COPIED TO CLIPBOARD", "success");
+      } catch (err) {
+        showToast("COPY FAILED — SELECT MANUALLY", "error");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById("confirm-modal");
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      const okBtn = document.getElementById("confirm-ok-btn");
+      const cancelBtn = document.getElementById("confirm-cancel-btn");
+
+      const close = () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = close;
+      okBtn.onclick = () => {
+        close();
+        onConfirm();
+      };
+    }
+
+    // =========================================================================
+    // CALCULATIONS
+    // =========================================================================
+    function computeMetrics() {
+      let totalShares = 0;
+      let costBasis = 0;
+
+      for (const tx of state.transactions) {
+        const amt = Number(tx.amountEur) || 0;
+        const sh = Number(tx.shares) || 0;
+        if (tx.type === "SELL") {
+          totalShares -= sh;
+          costBasis -= amt;
+        } else {
+          totalShares += sh;
+          costBasis += amt;
+        }
+      }
+
+      if (totalShares < 0) totalShares = 0;
+
+      const latestSnap = state.snapshots.length > 0
+        ? state.snapshots[state.snapshots.length - 1]
+        : { date: CONFIG.INITIAL_DATE, priceEur: CONFIG.INITIAL_SHARE_PRICE_EUR };
+
+      const currentPrice = Number(latestSnap.priceEur) || CONFIG.INITIAL_SHARE_PRICE_EUR;
+      const lastUpdated = latestSnap.date || CONFIG.INITIAL_DATE;
+      const currentValue = totalShares * currentPrice;
+      const pnlEur = currentValue - costBasis;
+      const pnlPct = costBasis > 0 ? (pnlEur / costBasis) * 100 : 0;
+      const avgBuyPrice = totalShares > 0 && costBasis > 0 ? costBasis / totalShares : 0;
+
+      return {
+        totalShares,
+        costBasis,
+        currentPrice,
+        lastUpdated,
+        currentValue,
+        pnlEur,
+        pnlPct,
+        avgBuyPrice
+      };
+    }
+
+    function getHoldingsAtDate(dateStr) {
+      let shares = 0;
+      let cost = 0;
+      for (const tx of state.transactions) {
+        if ((tx.date || "") <= dateStr) {
+          if (tx.type === "SELL") {
+            shares -= Number(tx.shares) || 0;
+            cost -= Number(tx.amountEur) || 0;
+          } else {
+            shares += Number(tx.shares) || 0;
+            cost += Number(tx.amountEur) || 0;
+          }
+        }
+      }
+      return { shares: Math.max(0, shares), cost };
+    }
+
+    // =========================================================================
+    // RENDERING (KPIS, TABLE, CHART)
+    // =========================================================================
+    function renderAll() {
+      const m = computeMetrics();
+
+      // KPIs
+      document.getElementById("kpi-current-value").textContent = formatEUR(m.currentValue);
+      document.getElementById("kpi-cost-basis").textContent = formatEUR(m.costBasis);
+      document.getElementById("kpi-shares").textContent = formatShares(m.totalShares);
+      document.getElementById("kpi-avg-price").textContent = formatEUR(m.avgBuyPrice);
+      document.getElementById("kpi-current-price").textContent = formatEUR(m.currentPrice);
+      document.getElementById("kpi-last-updated").textContent = m.lastUpdated;
+
+      const pnlEurEl = document.getElementById("kpi-pnl-eur");
+      const pnlPctEl = document.getElementById("kpi-pnl-pct");
+      pnlEurEl.textContent = formatSignedEUR(m.pnlEur);
+      pnlPctEl.textContent = `${m.pnlPct > 0 ? "+" : ""}${m.pnlPct.toFixed(2)}%`;
+
+      pnlEurEl.classList.remove("text-gain", "text-loss", "text-ink");
+      pnlPctEl.classList.remove("text-gain", "text-loss", "text-ink");
+
+      if (m.pnlEur > 0.0001) {
+        pnlEurEl.classList.add("text-gain");
+        pnlPctEl.classList.add("text-gain");
+      } else if (m.pnlEur < -0.0001) {
+        pnlEurEl.classList.add("text-loss");
+        pnlPctEl.classList.add("text-loss");
+      } else {
+        pnlEurEl.classList.add("text-ink");
+        pnlPctEl.classList.add("text-ink");
+      }
+
+      // Sync Snapshot Price input if not focused
+      const snapInput = document.getElementById("snapshot-price");
+      if (!snapInput.matches(":focus")) {
+        snapInput.value = m.currentPrice.toFixed(2);
+      }
+      const txPriceInput = document.getElementById("tx-price");
+      if (!txPriceInput.value) {
+        txPriceInput.value = m.currentPrice.toFixed(2);
+      }
+
+      document.getElementById("snapshot-count").textContent = state.snapshots.length;
+
+      renderTable();
+      renderChart(m);
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("tx-table-body");
+      document.getElementById("tx-count-badge").textContent =
+        `${state.transactions.length} ${state.transactions.length === 1 ? "ENTRY" : "ENTRIES"}`;
+
+      tbody.innerHTML = "";
+
+      if (state.transactions.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 px-4 text-center text-muted">
+              NO TRANSACTIONS RECORDED.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const reversed = [...state.transactions].reverse();
+      for (const tx of reversed) {
+        const isSell = tx.type === "SELL";
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-elevated transition-colors";
+        tr.innerHTML = `
+          <td class="py-3 px-4 text-ink whitespace-nowrap">${tx.date}</td>
+          <td class="py-3 px-4 whitespace-nowrap">
+            <span class="px-1.5 py-0.5 text-[10px] font-bold border ${isSell ? "border-loss text-loss" : "border-gain text-gain"}">
+              ${tx.type}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right text-ink whitespace-nowrap">${formatEUR(tx.amountEur)}</td>
+          <td class="py-3 px-4 text-right text-muted whitespace-nowrap">${formatEUR(tx.priceEur)}/sh</td>
+          <td class="py-3 px-4 text-right text-ink whitespace-nowrap">${isSell ? "-" : ""}${formatShares(tx.shares)} sh</td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <button data-del-tx="${tx.id}" class="btn-del-tx px-2 py-1 bg-void border border-wire text-[10px] font-bold uppercase text-muted hover:border-loss hover:text-loss transition-colors">
+              DEL
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      document.querySelectorAll(".btn-del-tx").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-del-tx");
+          openConfirmModal(
+            "DELETE TRANSACTION",
+            "Remove this entry from your local ledger? KPIs and charts will recalculate immediately.",
+            () => {
+              state.transactions = state.transactions.filter((t) => t.id !== id);
+              saveState();
+              renderAll();
+              showToast("TRANSACTION DELETED", "info");
+            }
+          );
+        });
+      });
+    }
+
+    function renderChart(metrics) {
+      const ctx = document.getElementById("portfolio-chart").getContext("2d");
+
+      let labels = [];
+      let datasets = [];
+
+      if (chartMode === "history") {
+        const snaps = state.snapshots.length > 0
+          ? state.snapshots
+          : [{ date: CONFIG.INITIAL_DATE, priceEur: CONFIG.INITIAL_SHARE_PRICE_EUR }];
+
+        labels = snaps.map((s) => s.date);
+        const valuePoints = snaps.map((s) => {
+          const h = getHoldingsAtDate(s.date);
+          return Number((h.shares * Number(s.priceEur)).toFixed(2));
+        });
+        const costPoints = snaps.map((s) => {
+          const h = getHoldingsAtDate(s.date);
+          return Number(h.cost.toFixed(2));
+        });
+
+        const lineColor = metrics.pnlEur > 0.0001 ? "#22c55e" : metrics.pnlEur < -0.0001 ? "#ef4444" : "#f4f4f5";
+
+        datasets = [
+          {
+            label: "Portfolio Value (€)",
+            data: valuePoints,
+            borderColor: lineColor,
+            backgroundColor: "transparent",
+            borderWidth: 2,
+            pointRadius: valuePoints.length > 20 ? 2 : 4,
+            pointBackgroundColor: "#0b0b0c",
+            pointBorderColor: lineColor,
+            pointBorderWidth: 2,
+            tension: 0
+          },
+          {
+            label: "Cost Basis (€)",
+            data: costPoints,
+            borderColor: "#8e8e93",
+            backgroundColor: "transparent",
+            borderWidth: 1.5,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            tension: 0
+          }
+        ];
+      } else {
+        // Projection Mode
+        const years = parseInt(document.getElementById("proj-years").value, 10) || 15;
+        const rate = (parseFloat(document.getElementById("proj-rate").value) || 7) / 100;
+        const monthly = Math.max(0, parseFloat(document.getElementById("proj-monthly").value) || 0);
+        const startPrincipal = metrics.currentValue > 0 ? metrics.currentValue : CONFIG.INITIAL_INVESTMENT_EUR;
+
+        document.getElementById("proj-years-label").textContent = `${years} ${years === 1 ? "YR" : "YRS"}`;
+        document.getElementById("proj-rate-label").textContent = `${(rate * 100).toFixed(1)}%`;
+
+        const startYear = new Date().getFullYear();
+        let balance = startPrincipal;
+        let contributed = startPrincipal;
+        const monthlyRate = rate / 12;
+
+        const projPoints = [Number(balance.toFixed(2))];
+        const contribPoints = [Number(contributed.toFixed(2))];
+        labels = [`${startYear}`];
+
+        for (let y = 1; y <= years; y++) {
+          for (let mo = 0; mo < 12; mo++) {
+            balance = balance * (1 + monthlyRate) + monthly;
+            contributed += monthly;
+          }
+          labels.push(`${startYear + y}`);
+          projPoints.push(Number(balance.toFixed(2)));
+          contribPoints.push(Number(contributed.toFixed(2)));
+        }
+
+        document.getElementById("proj-final-val").textContent = formatEUR(balance);
+        document.getElementById("proj-contrib-val").textContent = formatEUR(contributed);
+        document.getElementById("proj-gain-val").textContent = formatSignedEUR(balance - contributed);
+
+        datasets = [
+          {
+            label: "Projected Value (€)",
+            data: projPoints,
+            borderColor: "#22c55e",
+            backgroundColor: "transparent",
+            borderWidth: 2,
+            pointRadius: 2,
+            pointBackgroundColor: "#0b0b0c",
+            pointBorderColor: "#22c55e",
+            tension: 0
+          },
+          {
+            label: "Total Contributed (€)",
+            data: contribPoints,
+            borderColor: "#8e8e93",
+            backgroundColor: "transparent",
+            borderWidth: 1.5,
+            borderDash: [4, 4],
+            pointRadius: 0,
+            tension: 0
+          }
+        ];
+      }
+
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: "line",
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: {
+              display: true,
+              position: "top",
+              align: "end",
+              labels: {
+                color: "#8e8e93",
+                boxWidth: 12,
+                boxHeight: 2,
+                font: { family: '"JetBrains Mono", monospace', size: 10 }
+              }
+            },
+            tooltip: {
+              backgroundColor: "#141416",
+              titleColor: "#8e8e93",
+              bodyColor: "#f4f4f5",
+              borderColor: "#2e2e32",
+              borderWidth: 1,
+              cornerRadius: 0,
+              padding: 10,
+              titleFont: { family: '"JetBrains Mono", monospace', size: 11 },
+              bodyFont: { family: '"JetBrains Mono", monospace', size: 12 },
+              callbacks: {
+                label: (c) => ` ${c.dataset.label}: ${formatEUR(c.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: "#1c1c1f", borderColor: "#2e2e32" },
+              ticks: {
+                color: "#8e8e93",
+                font: { family: '"JetBrains Mono", monospace', size: 10 },
+                maxTicksLimit: 8
+              }
+            },
+            y: {
+              grid: { color: "#1c1c1f", borderColor: "#2e2e32" },
+              ticks: {
+                color: "#8e8e93",
+                font: { family: '"JetBrains Mono", monospace', size: 10 },
+                callback: (v) => `€${Number(v).toFixed(2)}`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // LOCK / UNLOCK FLOW
+    // =========================================================================
+    const lockScreen = document.getElementById("lock-screen");
+    const dashboardScreen = document.getElementById("dashboard-screen");
+    const lockInput = document.getElementById("lock-password-input");
+    const lockError = document.getElementById("lock-error");
+
+    function showDashboard() {
+      lockScreen.classList.add("hidden");
+      dashboardScreen.classList.remove("hidden");
+      renderAll();
+    }
+
+    function lockDashboard() {
+      sessionStorage.removeItem(SESSION_KEY_UNLOCKED);
+      dashboardScreen.classList.add("hidden");
+      lockScreen.classList.remove("hidden");
+      lockInput.value = "";
+      lockError.classList.add("hidden");
+      setTimeout(() => lockInput.focus(), 50);
+    }
+
+    document.getElementById("toggle-lock-pass").addEventListener("click", (e) => {
+      const isPass = lockInput.type === "password";
+      lockInput.type = isPass ? "text" : "password";
+      e.target.textContent = isPass ? "HIDE" : "SHOW";
+    });
+
+    document.getElementById("unlock-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      lockError.classList.add("hidden");
+      const entered = lockInput.value;
+      const enteredHash = await sha256Hex(entered);
+      const { hash: targetHash } = await getActivePasswordHash();
+
+      if (enteredHash === targetHash) {
+        sessionStorage.setItem(SESSION_KEY_UNLOCKED, "1");
+        showDashboard();
+      } else {
+        lockError.classList.remove("hidden");
+        lockInput.select();
+      }
+    });
+
+    document.getElementById("btn-lock").addEventListener("click", lockDashboard);
+
+    // =========================================================================
+    // DASHBOARD INTERACTIONS
+    // =========================================================================
+    document.getElementById("snapshot-date").value = getTodayISO();
+    document.getElementById("tx-date").value = getTodayISO();
+
+    // Chart Mode Toggle
+    const tabHistory = document.getElementById("tab-chart-history");
+    const tabProjection = document.getElementById("tab-chart-projection");
+    const projControls = document.getElementById("projection-controls");
+    const projSummary = document.getElementById("projection-summary");
+    const chartSubtitle = document.getElementById("chart-subtitle");
+
+    tabHistory.addEventListener("click", () => {
+      chartMode = "history";
+      tabHistory.className = "flex-1 sm:flex-none px-4 py-3 text-[11px] font-bold uppercase tracking-widest bg-elevated text-ink border-r border-wire transition-colors";
+      tabProjection.className = "flex-1 sm:flex-none px-4 py-3 text-[11px] font-bold uppercase tracking-widest bg-void text-muted hover:text-ink transition-colors";
+      chartSubtitle.textContent = "Portfolio value vs. cost basis across recorded snapshots";
+      projControls.classList.add("hidden");
+      projSummary.classList.add("hidden");
+      renderChart(computeMetrics());
+    });
+
+    tabProjection.addEventListener("click", () => {
+      chartMode = "projection";
+      tabProjection.className = "flex-1 sm:flex-none px-4 py-3 text-[11px] font-bold uppercase tracking-widest bg-elevated text-ink transition-colors";
+      tabHistory.className = "flex-1 sm:flex-none px-4 py-3 text-[11px] font-bold uppercase tracking-widest bg-void text-muted border-r border-wire hover:text-ink transition-colors";
+      chartSubtitle.textContent = "Simulated compound growth of your current VWCE holdings";
+      projControls.classList.remove("hidden");
+      projSummary.classList.remove("hidden");
+      renderChart(computeMetrics());
+    });
+
+    ["proj-years", "proj-rate", "proj-monthly"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        if (chartMode === "projection") renderChart(computeMetrics());
+      });
+    });
+
+    // Record Price Snapshot
+    document.getElementById("price-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const priceEur = parseFloat(document.getElementById("snapshot-price").value);
+      const date = document.getElementById("snapshot-date").value || getTodayISO();
+      if (isNaN(priceEur) || priceEur <= 0) {
+        showToast("ENTER A VALID PRICE IN EUR", "error");
+        return;
+      }
+      // Update existing snapshot for same date, or push new
+      const existingIdx = state.snapshots.findIndex((s) => s.date === date);
+      if (existingIdx >= 0) {
+        state.snapshots[existingIdx].priceEur = priceEur;
+      } else {
+        state.snapshots.push({ date, priceEur });
+      }
+      saveState();
+      renderAll();
+      showToast(`SNAPSHOT RECORDED: ${formatEUR(priceEur)} (${date})`, "success");
+    });
+
+    // Estimate Shares on Transaction Form
+    function updateEstShares() {
+      const amt = parseFloat(document.getElementById("tx-amount").value) || 0;
+      const prc = parseFloat(document.getElementById("tx-price").value) || 0;
+      const sh = prc > 0 ? amt / prc : 0;
+      document.getElementById("tx-est-shares").textContent = `${sh.toFixed(6)} sh`;
+    }
+    document.getElementById("tx-amount").addEventListener("input", updateEstShares);
+    document.getElementById("tx-price").addEventListener("input", updateEstShares);
+
+    // Log Transaction
+    document.getElementById("tx-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("tx-date").value || getTodayISO();
+      const type = document.getElementById("tx-type").value;
+      const amountEur = parseFloat(document.getElementById("tx-amount").value);
+      const priceEur = parseFloat(document.getElementById("tx-price").value);
+
+      if (isNaN(amountEur) || amountEur <= 0 || isNaN(priceEur) || priceEur <= 0) {
+        showToast("ENTER VALID AMOUNT & PRICE", "error");
+        return;
+      }
+
+      const shares = Number((amountEur / priceEur).toFixed(6));
+      state.transactions.push({
+        id: "tx-" + Date.now(),
+        date,
+        type,
+        amountEur,
+        priceEur,
+        shares
+      });
+
+      saveState();
+      document.getElementById("tx-amount").value = "";
+      updateEstShares();
+      renderAll();
+      showToast(`LOGGED ${type} ${shares.toFixed(6)} VWCE`, "success");
+    });
+
+    // Reset to Default €30
+    document.getElementById("btn-reset-default").addEventListener("click", () => {
+      openConfirmModal(
+        "RESET TO DEFAULT €30",
+        "This will erase all local transactions and price snapshots, restoring the initial €30.00 VWCE purchase at €169.53 on 2026-12-22.",
+        () => {
+          state = createDefaultState();
+          saveState();
+          renderAll();
+          showToast("PORTFOLIO RESET TO DEFAULT €30", "success");
+        }
+      );
+    });
+
+    // =========================================================================
+    // PASSWORD / HASH MODAL LOGIC
+    // =========================================================================
+    const passwordModal = document.getElementById("password-modal");
+    const newPassInput = document.getElementById("new-pass-input");
+    const genHashOutput = document.getElementById("generated-hash-output");
+    const passStatusNote = document.getElementById("pass-status-note");
+
+    async function refreshPassStatus() {
+      const info = await getActivePasswordHash();
+      passStatusNote.textContent = `ACTIVE SOURCE: ${info.source}`;
+    }
+
+    document.getElementById("btn-open-password").addEventListener("click", async () => {
+      newPassInput.value = "";
+      genHashOutput.value = "";
+      await refreshPassStatus();
+      passwordModal.classList.remove("hidden");
+      passwordModal.classList.add("flex");
+      newPassInput.focus();
+    });
+
+    document.getElementById("close-password-modal").addEventListener("click", () => {
+      passwordModal.classList.add("hidden");
+      passwordModal.classList.remove("flex");
+    });
+
+    newPassInput.addEventListener("input", async () => {
+      const val = newPassInput.value;
+      if (!val) {
+        genHashOutput.value = "";
+        return;
+      }
+      genHashOutput.value = await sha256Hex(val);
+    });
+
+    document.getElementById("btn-copy-hash").addEventListener("click", () => {
+      if (!genHashOutput.value) {
+        showToast("TYPE A PASSWORD FIRST", "error");
+        return;
+      }
+      copyTextToClipboard(genHashOutput.value);
+    });
+
+    document.getElementById("btn-apply-local-pass").addEventListener("click", async () => {
+      if (!genHashOutput.value) {
+        showToast("ENTER A NEW PASSWORD FIRST", "error");
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY_PASS_OVERRIDE, genHashOutput.value);
+      await refreshPassStatus();
+      showToast("LOCAL PASSWORD OVERRIDE APPLIED", "success");
+    });
+
+    document.getElementById("btn-clear-local-pass").addEventListener("click", async () => {
+      localStorage.removeItem(STORAGE_KEY_PASS_OVERRIDE);
+      await refreshPassStatus();
+      showToast("LOCAL OVERRIDE CLEARED", "info");
+    });
+
+    // =========================================================================
+    // EXPORT / IMPORT MODAL LOGIC
+    // =========================================================================
+    const dataModal = document.getElementById("data-modal");
+    const importTextarea = document.getElementById("import-json-textarea");
+    const importError = document.getElementById("import-error");
+
+    document.getElementById("btn-open-data").addEventListener("click", () => {
+      importTextarea.value = "";
+      importError.classList.add("hidden");
+      dataModal.classList.remove("hidden");
+      dataModal.classList.add("flex");
+    });
+
+    document.getElementById("close-data-modal").addEventListener("click", () => {
+      dataModal.classList.add("hidden");
+      dataModal.classList.remove("flex");
+    });
+
+    document.getElementById("btn-download-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vwce-30-backup-${getTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("JSON BACKUP DOWNLOADED", "success");
+    });
+
+    document.getElementById("btn-copy-json").addEventListener("click", () => {
+      copyTextToClipboard(JSON.stringify(state, null, 2));
+    });
+
+    document.getElementById("import-file-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        importTextarea.value = ev.target.result;
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btn-import-json").addEventListener("click", () => {
+      importError.classList.add("hidden");
+      try {
+        const parsed = JSON.parse(importTextarea.value.trim());
+        if (!Array.isArray(parsed.transactions) || !Array.isArray(parsed.snapshots)) {
+          throw new Error("JSON must contain 'transactions' and 'snapshots' arrays.");
+        }
+        state = parsed;
+        saveState();
+        renderAll();
+        dataModal.classList.add("hidden");
+        dataModal.classList.remove("flex");
+        showToast("PORTFOLIO IMPORTED SUCCESSFULLY", "success");
+      } catch (err) {
+        importError.textContent = "INVALID JSON: " + err.message;
+        importError.classList.remove("hidden");
+      }
+    });
+
+    // Close modals on Escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        passwordModal.classList.add("hidden");
+        passwordModal.classList.remove("flex");
+        dataModal.classList.add("hidden");
+        dataModal.classList.remove("flex");
+      }
+    });
+
+    // =========================================================================
+    // INIT ON LOAD
+    // =========================================================================
+    if (sessionStorage.getItem(SESSION_KEY_UNLOCKED) === "1") {
+      showDashboard();
+    } else {
+      lockScreen.classList.remove("hidden");
+      dashboardScreen.classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
