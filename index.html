@@ -7,16 +7,17 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230b0b0c'/><rect x='2' y='2' width='28' height='28' fill='none' stroke='%23e5e5e7' stroke-width='2'/><text x='16' y='21' font-family='monospace' font-size='14' font-weight='bold' fill='%23e5e5e7' text-anchor='middle'>V</text></svg>" />
   <style>
     :root {
-      --bg: #0b0b0c;
-      --surface: #141416;
-      --surface-2: #1c1c1f;
-      --border: #2e2e32;
-      --border-strong: #52525b;
+      --bg: #070709;
+      --surface: #0e0e11;
+      --surface-2: #17171c;
+      --border: #23232a;
       --ink: #f4f4f5;
-      --muted: #a1a1aa;
-      --dim: #71717a;
-      --pos: #22c55e;
-      --neg: #ef4444;
+      --muted: #8e8e98;
+      --dim: #5c5c66;
+      --accent: #a6aefb;
+      --accent-bg: #1c1e36;
+      --pos: #34d399;
+      --neg: #f87171;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -38,13 +39,12 @@
     }
 
     .mono { font-family: var(--mono); }
-    .muted { color: var(--muted); }
-    .dim { color: var(--dim); }
     .pos { color: var(--pos); }
     .neg { color: var(--neg); }
+    .flat { color: var(--muted); }
     .hidden { display: none !important; }
 
-    button, input, select, textarea {
+    button, input {
       font-family: inherit;
       font-size: 13px;
       color: var(--ink);
@@ -53,12 +53,12 @@
       outline: none;
     }
 
-    input, select, textarea {
+    input {
       padding: 9px 10px;
       width: 100%;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus {
       border-color: var(--ink);
     }
 
@@ -75,7 +75,7 @@
 
     button:hover {
       border-color: var(--ink);
-      background: #27272a;
+      background: #232329;
     }
 
     button.primary {
@@ -90,26 +90,7 @@
       border-color: #d4d4d8;
     }
 
-    button.danger {
-      color: var(--neg);
-      border-color: #451a1a;
-    }
-
-    button.danger:hover {
-      background: #2a1212;
-      border-color: var(--neg);
-    }
-
-    a {
-      color: var(--ink);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    a:hover {
-      color: #ffffff;
-    }
-
+    /* LOCK SCREEN */
     #lock-screen {
       min-height: 100vh;
       display: flex;
@@ -143,9 +124,22 @@
       letter-spacing: -0.02em;
     }
 
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+
     .pw-row {
       display: flex;
-      gap: 0;
     }
 
     .pw-row input {
@@ -166,18 +160,14 @@
       min-height: 18px;
     }
 
+    /* APP SHELL */
     #app {
-      max-width: 1120px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 24px 18px 48px;
+      padding: 28px 18px 48px;
     }
 
     header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
       margin-bottom: 20px;
@@ -199,15 +189,10 @@
       letter-spacing: -0.02em;
     }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    /* KPI GRID (3 CARDS) */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 20px;
     }
@@ -241,311 +226,119 @@
       margin-top: 6px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .panel-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .panel-title {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin: 0;
-    }
-
-    .tab-group {
-      display: flex;
-    }
-
-    .tab-btn {
-      padding: 6px 12px;
-      font-size: 11px;
+    /* LIGHTYEAR-STYLE PERFORMANCE PANEL */
+    .ly-card {
+      background: #050507;
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
+      padding: 26px 26px 20px;
     }
 
-    .tab-btn + .tab-btn {
-      border-left: none;
-    }
-
-    .tab-btn.active {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-      font-weight: 700;
-    }
-
-    .chart-wrap {
-      position: relative;
-      width: 100%;
-      height: 290px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-    }
-
-    #chart-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .chart-tooltip {
-      position: absolute;
-      pointer-events: none;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      padding: 8px 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      white-space: nowrap;
-      z-index: 5;
-    }
-
-    .proj-controls {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .slider-label {
+    .ly-top {
       display: flex;
       justify-content: space-between;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
-    .slider-label strong {
-      color: var(--ink);
-    }
-
-    input[type="range"] {
-      padding: 0;
-      border: none;
-      background: transparent;
-      accent-color: var(--ink);
-      cursor: pointer;
-    }
-
-    .proj-summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .mini-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 10px;
-    }
-
-    .mini-box .k {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .mini-box .v {
-      font-family: var(--mono);
+    .ly-heading {
       font-size: 15px;
-      font-weight: 700;
-      margin-top: 4px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 14px 0;
+      letter-spacing: -0.01em;
     }
 
-    .field {
-      margin-bottom: 12px;
+    .ly-big-val {
+      font-size: 42px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
     }
 
-    .field label {
-      display: block;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 5px;
-    }
-
-    .form-row-5 {
-      display: grid;
-      grid-template-columns: 110px 1fr 1fr 1fr 1fr auto;
-      gap: 10px;
-      align-items: end;
-    }
-
-    .quick-links {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
+    .ly-delta {
+      margin-top: 10px;
+      font-size: 13px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .table-scroll {
-      overflow-x: auto;
-      margin-top: 14px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 10px 10px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-    }
-
-    td.num, th.num {
-      text-align: right;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 6px;
-      font-size: 10px;
-      font-weight: 700;
-      border: 1px solid var(--border-strong);
-      text-transform: uppercase;
-    }
-
-    .badge.buy {
-      color: var(--pos);
-      border-color: #166534;
-    }
-
-    .badge.sell {
-      color: var(--neg);
-      border-color: #7f1d1d;
-    }
-
-    .btn-xs {
-      padding: 4px 8px;
-      font-size: 10px;
-    }
-
-    footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ly-delta-period {
+      color: var(--muted);
+    }
+
+    .ly-status {
       font-family: var(--mono);
       font-size: 11px;
       color: var(--dim);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding-top: 2px;
+      white-space: nowrap;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
-    }
-
-    .modal {
+    .ly-chart-wrap {
+      position: relative;
       width: 100%;
-      max-width: 520px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      padding: 20px;
+      height: 290px;
+      margin-top: 6px;
+      touch-action: none;
     }
 
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+    #ly-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
     }
 
-    .modal-body p {
-      margin: 0 0 12px 0;
-      color: var(--muted);
-      font-size: 13px;
+    .ly-divider {
+      height: 1px;
+      background: #1a1a20;
+      margin: 8px 0 14px;
     }
 
-    .code-out {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-      word-break: break-all;
-      min-height: 40px;
-      margin-bottom: 12px;
-    }
-
-    .btn-row {
+    .ly-ranges {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      gap: 6px;
     }
 
-    .status-note {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--pos);
-      margin-top: 8px;
-      min-height: 16px;
+    .range-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      padding: 6px 10px;
+      min-width: 36px;
+      text-transform: uppercase;
     }
 
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .grid-2 { grid-template-columns: 1fr; }
-      .form-row-5 { grid-template-columns: repeat(2, 1fr); }
-      .proj-controls, .proj-summary { grid-template-columns: 1fr; }
+    .range-btn:hover {
+      color: var(--ink);
+      background: #14141b;
+      border-color: transparent;
     }
 
-    @media (max-width: 520px) {
+    .range-btn.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: #2c2f54;
+    }
+
+    @media (max-width: 760px) {
       .kpi-grid { grid-template-columns: 1fr; }
+      .ly-card { padding: 18px 16px 16px; }
+      .ly-big-val { font-size: 34px; }
+      .ly-chart-wrap { height: 240px; }
     }
   </style>
 </head>
@@ -573,228 +366,64 @@
   <!-- MAIN APP -->
   <main id="app" class="hidden">
     <header>
-      <div>
-        <div class="brand-sub">Vanguard FTSE All-World UCITS ETF (Acc) · IE00BK5BQT80</div>
-        <h1 class="brand-title">€VWCE // TRACKER</h1>
-      </div>
-      <div class="header-actions">
-        <button type="button" id="open-hash-btn">Password / Hash</button>
-        <button type="button" id="open-io-btn">Export / Import</button>
-        <button type="button" id="lock-btn">Lock</button>
-      </div>
+      <div class="brand-sub">Vanguard FTSE All-World UCITS ETF (Acc) · IE00BK5BQT80</div>
+      <h1 class="brand-title">€VWCE // TRACKER</h1>
     </header>
 
-    <!-- KPI CARDS -->
+    <!-- 3 KPI CARDS -->
     <section class="kpi-grid">
       <div class="card">
         <div class="kpi-label">Current Value</div>
-        <div id="kpi-value" class="kpi-val">€0.00</div>
-        <div id="kpi-price-sub" class="kpi-sub">Price: €0.00</div>
+        <div id="kpi-value" class="kpi-val">€30.00</div>
+        <div id="kpi-price-sub" class="kpi-sub">€169.22/sh (2026-12-22)</div>
       </div>
       <div class="card">
         <div class="kpi-label">Net Invested</div>
-        <div id="kpi-invested" class="kpi-val">€0.00</div>
+        <div id="kpi-invested" class="kpi-val">€30.00</div>
         <div id="kpi-fees-sub" class="kpi-sub">Fees: €0.00</div>
       </div>
       <div class="card">
-        <div class="kpi-label">Unrealized P&amp;L</div>
-        <div id="kpi-pnl" class="kpi-val">€0.00</div>
-        <div id="kpi-pnl-pct" class="kpi-sub">0.00%</div>
-      </div>
-      <div class="card">
         <div class="kpi-label">Shares Held</div>
-        <div id="kpi-shares" class="kpi-val">0.000000000</div>
-        <div id="kpi-avg-sub" class="kpi-sub">Avg buy: €0.00</div>
+        <div id="kpi-shares" class="kpi-val">0.177284008</div>
+        <div id="kpi-avg-sub" class="kpi-sub">Avg buy: €169.22</div>
       </div>
     </section>
 
-    <!-- CHART + PRICE UPDATER -->
-    <section class="grid-2">
-      <div class="card">
-        <div class="panel-head">
-          <h2 class="panel-title">Performance</h2>
-          <div class="tab-group">
-            <button type="button" id="tab-history" class="tab-btn active">History</button>
-            <button type="button" id="tab-projection" class="tab-btn">Projection</button>
+    <!-- LIGHTYEAR-STYLE PERFORMANCE PANEL -->
+    <section class="ly-card">
+      <div class="ly-top">
+        <div>
+          <h2 class="ly-heading">Investeerimiskonto</h2>
+          <div id="ly-val" class="ly-big-val">30,00 €</div>
+          <div class="ly-delta">
+            <span id="ly-arrow" class="flat">→</span>
+            <span id="ly-change" class="flat">0,00% (0,00 €)</span>
+            <span class="ly-delta-period">·</span>
+            <span id="ly-period" class="ly-delta-period">Täna</span>
           </div>
         </div>
-
-        <div class="chart-wrap">
-          <canvas id="chart-canvas"></canvas>
-          <div id="chart-tooltip" class="chart-tooltip hidden"></div>
-        </div>
-
-        <div id="projection-panel" class="hidden">
-          <div class="proj-controls">
-            <div>
-              <div class="slider-label"><span>Horizon</span><strong id="lbl-years">10 yrs</strong></div>
-              <input id="sl-years" type="range" min="1" max="30" step="1" value="10" />
-            </div>
-            <div>
-              <div class="slider-label"><span>Annual Return</span><strong id="lbl-rate">7.0%</strong></div>
-              <input id="sl-rate" type="range" min="1" max="15" step="0.5" value="7" />
-            </div>
-            <div>
-              <div class="slider-label"><span>Monthly Add</span><strong id="lbl-monthly">€0</strong></div>
-              <input id="sl-monthly" type="range" min="0" max="500" step="10" value="0" />
-            </div>
-          </div>
-          <div class="proj-summary">
-            <div class="mini-box">
-              <div class="k">Projected Value</div>
-              <div id="proj-end-val" class="v">€0.00</div>
-            </div>
-            <div class="mini-box">
-              <div class="k">Total Contributed</div>
-              <div id="proj-contrib" class="v">€0.00</div>
-            </div>
-            <div class="mini-box">
-              <div class="k">Projected Gain</div>
-              <div id="proj-gain" class="v pos">€0.00</div>
-            </div>
-          </div>
-        </div>
+        <div id="ly-status" class="ly-status">SYNCING</div>
       </div>
 
-      <div class="card">
-        <div class="panel-head">
-          <h2 class="panel-title">Update VWCE Price</h2>
-        </div>
-        <form id="snapshot-form">
-          <div class="field">
-            <label for="snap-date">Date</label>
-            <input id="snap-date" type="date" required />
-          </div>
-          <div class="field">
-            <label for="snap-price">Share Price (EUR)</label>
-            <input id="snap-price" type="number" step="0.01" min="0.01" placeholder="169.22" required />
-          </div>
-          <button type="submit" class="primary" style="width:100%;">Save Price Snapshot</button>
-        </form>
+      <div class="ly-chart-wrap">
+        <canvas id="ly-canvas"></canvas>
+      </div>
 
-        <div class="quick-links">
-          <div>Check latest XETRA EUR price:</div>
-          <div>
-            <a href="https://finance.yahoo.com/quote/VWCE.DE/" target="_blank" rel="noopener noreferrer">Yahoo Finance (VWCE.DE)</a>
-            &nbsp;·&nbsp;
-            <a href="https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80" target="_blank" rel="noopener noreferrer">justETF</a>
-          </div>
-          <div id="snap-count" class="dim" style="margin-top:4px;"></div>
-        </div>
+      <div class="ly-divider"></div>
 
-        <div class="table-scroll" style="max-height: 155px; overflow-y: auto;">
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th class="num">Price</th>
-                <th class="num"></th>
-              </tr>
-            </thead>
-            <tbody id="snap-tbody"></tbody>
-          </table>
-        </div>
+      <div class="ly-ranges" id="ly-ranges">
+        <button type="button" class="range-btn active" data-range="1D">1P</button>
+        <button type="button" class="range-btn" data-range="1W">1N</button>
+        <button type="button" class="range-btn" data-range="1M">1K</button>
+        <button type="button" class="range-btn" data-range="3M">3K</button>
+        <button type="button" class="range-btn" data-range="6M">6K</button>
+        <button type="button" class="range-btn" data-range="YTD">YTD</button>
+        <button type="button" class="range-btn" data-range="1Y">1A</button>
+        <button type="button" class="range-btn" data-range="5Y">5A</button>
+        <button type="button" class="range-btn" data-range="MAX">MAX</button>
       </div>
     </section>
-
-    <!-- TRANSACTION LEDGER -->
-    <section class="card">
-      <div class="panel-head">
-        <h2 class="panel-title">Transactions</h2>
-      </div>
-
-      <form id="tx-form" class="form-row-5">
-        <div class="field" style="margin:0;">
-          <label for="tx-type">Type</label>
-          <select id="tx-type">
-            <option value="BUY">BUY</option>
-            <option value="SELL">SELL</option>
-          </select>
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="tx-date">Date</label>
-          <input id="tx-date" type="date" required />
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="tx-amount">Total (EUR)</label>
-          <input id="tx-amount" type="number" step="0.01" min="0.01" placeholder="30.00" required />
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="tx-price">Price / Share (EUR)</label>
-          <input id="tx-price" type="number" step="0.01" min="0.01" placeholder="169.22" required />
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="tx-shares">Exact Shares (optional)</label>
-          <input id="tx-shares" type="number" step="0.000000001" min="0" placeholder="Auto-calc" />
-        </div>
-        <button type="submit" class="primary">Add</button>
-      </form>
-
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Type</th>
-              <th class="num">Shares</th>
-              <th class="num">Price</th>
-              <th class="num">Total</th>
-              <th class="num">Fee</th>
-              <th class="num">Action</th>
-            </tr>
-          </thead>
-          <tbody id="tx-tbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <footer>
-      <div>State stored locally in browser localStorage · Static client-side gate</div>
-      <button type="button" id="reset-btn" class="danger btn-xs">Reset to Default Fill</button>
-    </footer>
   </main>
-
-  <!-- PASSWORD / HASH MODAL -->
-  <div id="hash-modal" class="modal-backdrop hidden">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 class="panel-title">Generate Password SHA-256 Hash</h3>
-        <button type="button" class="btn-xs" data-close="hash-modal">Close</button>
-      </div>
-      <div class="modal-body">
-        <p>Type the password you want to use, copy the generated SHA-256 hash, and paste it into <span class="mono">CONFIG.PASSWORD_HASH</span> inside <span class="mono">index.html</span>.</p>
-        <div class="field">
-          <label for="hash-input">New Password</label>
-          <input id="hash-input" type="text" placeholder="Type new password..." autocomplete="off" />
-        </div>
-        <div id="hash-output" class="code-out dim">Waiting for input...</div>
-        <div class="btn-row">
-          <button type="button" id="copy-hash-btn" class="primary">Copy Hash</button>
-        </div>
-        <div id="hash-status" class="status-note"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EXPORT / IMPORT MODAL -->
-  <div id="io-modal" class="modal-backdrop hidden">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 class="panel-title">Export / Import JSON</h3>
-        <button type="button" class="btn-xs" data-close="io-modal">Close</button>
-      </div>
-      <div class="modal-body">
-        <p>Move your snapshots and transactions between devices by copying or downloading this JSON.</p>
-        <textarea id="io-textarea" rows="10" class="mono" style="margin-bottom:12px;"></textarea>
-        <div class="btn-row">
-          <button type="button" id="copy-json-btn">Copy JSON</button>
-          <button type="button" id="download-json-btn">Download .json</button>
-          <button type="button" id="import-json-btn" class="primary">Import JSON</button>
-        </div>
-        <div id="io-status" class="status-note"></div>
-      </div>
-    </div>
-  </div>
 
   <script>
     (() => {
@@ -805,47 +434,40 @@
       // =========================================================================
       const CONFIG = {
         PASSWORD_HASH: "cea23596e00ddf3ac35a221d6c97bf7275d2bad0f20bfe8481df21b21f548445",
-        STORAGE_KEY: "vwce_tracker_state_v3",
-        SESSION_KEY: "vwce_tracker_unlocked_v3",
+        SESSION_KEY: "vwce_tracker_unlocked_v4",
+        CACHE_KEY: "vwce_market_cache_v1",
 
-        // Exact Lightyear fill: 2026-12-22 15:39
-        INITIAL_TRADE: {
-          id: "tx-initial-lightyear",
-          date: "2026-12-22",
-          time: "15:39",
-          type: "BUY",
-          shares: 0.177284008,
-          priceEur: 169.22,
-          totalEur: 30.00,
-          feeEur: 0.00
-        },
+        TICKER: "VWCE.DE",
+        SHARES: 0.177284008,
+        BUY_PRICE: 169.22,
+        COST_BASIS: 30.00,
+        FEES: 0.00,
+        // Exact Lightyear fill time: 2026-12-22 15:39 EET (UTC+2)
+        BUY_TS: Math.floor(new Date("2026-12-22T15:39:00+02:00").getTime() / 1000)
+      };
 
-        INITIAL_SNAPSHOTS: [
-          { date: "2026-12-22", priceEur: 169.22 }
-        ]
+      const RANGES = {
+        "1D":  { yahooRange: "1d",  interval: "5m",  label: "Täna" },
+        "1W":  { yahooRange: "5d",  interval: "15m", label: "1 nädal" },
+        "1M":  { yahooRange: "1mo", interval: "1h",  label: "1 kuu" },
+        "3M":  { yahooRange: "3mo", interval: "1d",  label: "3 kuud" },
+        "6M":  { yahooRange: "6mo", interval: "1d",  label: "6 kuud" },
+        "YTD": { yahooRange: "ytd", interval: "1d",  label: "Aasta algusest" },
+        "1Y":  { yahooRange: "1y",  interval: "1d",  label: "1 aasta" },
+        "5Y":  { yahooRange: "5y",  interval: "1wk", label: "5 aastat" },
+        "MAX": { yahooRange: "max", interval: "1mo", label: "Kogu aeg" }
       };
 
       const $ = (id) => document.getElementById(id);
 
-      // Safe storage wrappers (never crash if browser blocks storage)
-      function safeLocalGet(key) {
-        try { return window.localStorage.getItem(key); } catch { return null; }
-      }
-      function safeLocalSet(key, val) {
-        try { window.localStorage.setItem(key, val); } catch { /* ignore */ }
-      }
-      function safeSessionGet(key) {
-        try { return window.sessionStorage.getItem(key); } catch { return null; }
-      }
-      function safeSessionSet(key, val) {
-        try { window.sessionStorage.setItem(key, val); } catch { /* ignore */ }
-      }
-      function safeSessionRemove(key) {
-        try { window.sessionStorage.removeItem(key); } catch { /* ignore */ }
-      }
+      // Safe storage helpers
+      function safeLocalGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
+      function safeLocalSet(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } }
+      function safeSessionGet(k) { try { return sessionStorage.getItem(k); } catch { return null; } }
+      function safeSessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } }
 
       // =========================================================================
-      // SHA-256 (Web Crypto + pure-JS fallback for file:// or non-HTTPS)
+      // SHA-256 (Web Crypto + pure-JS fallback)
       // =========================================================================
       function sha256Fallback(str) {
         const bytes = new TextEncoder().encode(str);
@@ -913,241 +535,345 @@
       }
 
       // =========================================================================
-      // FORMATTERS
+      // FORMATTING
       // =========================================================================
-      function todayISO() {
-        const d = new Date();
+      function cleanZero(n) {
+        return Math.abs(n) < 0.005 ? 0 : n;
+      }
+
+      function fmtEurEE(n) {
+        const v = cleanZero(Number(n) || 0);
+        return `${v.toFixed(2).replace(".", ",")} €`;
+      }
+
+      function fmtEurCard(n) {
+        const v = cleanZero(Number(n) || 0);
+        return `€${v.toFixed(2)}`;
+      }
+
+      function fmtPctEE(n) {
+        const v = cleanZero(Number(n) || 0);
+        return `${Math.abs(v).toFixed(2).replace(".", ",")}%`;
+      }
+
+      function fmtTimeHHMM(ts) {
+        const d = new Date(ts * 1000);
+        return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      }
+
+      function fmtDateShort(ts, includeYear = false) {
+        const d = new Date(ts * 1000);
+        const day = String(d.getDate()).padStart(2, "0");
+        const mon = String(d.getMonth() + 1).padStart(2, "0");
+        return includeYear ? `${day}.${mon}.${d.getFullYear()}` : `${day}.${mon}`;
+      }
+
+      function fmtDateFull(ts, withTime = false) {
+        const d = new Date(ts * 1000);
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, "0");
         const day = String(d.getDate()).padStart(2, "0");
-        return `${y}-${m}-${day}`;
-      }
-
-      function fmtEur(n, signed = false) {
-        const val = Number(n) || 0;
-        const abs = Math.abs(val).toFixed(2);
-        if (signed) return `${val >= 0 ? "+" : "-"}€${abs}`;
-        return `${val < 0 ? "-" : ""}€${abs}`;
-      }
-
-      function fmtPct(n) {
-        const val = Number(n) || 0;
-        return `${val >= 0 ? "+" : ""}${val.toFixed(2)}%`;
-      }
-
-      function fmtShares(n) {
-        return (Number(n) || 0).toFixed(9);
+        if (!withTime) return `${y}-${m}-${day}`;
+        return `${y}-${m}-${day} ${fmtTimeHHMM(ts)}`;
       }
 
       // =========================================================================
-      // STATE
+      // MARKET DATA FETCHING (YAHOO FINANCE VWCE.DE VIA CORS PROXY FALLBACK)
       // =========================================================================
-      function createDefaultState() {
+      let activeRange = "1D";
+      let seriesCache = {};
+      let currentDataset = null;
+      let hoverIndex = null;
+      let renderedPoints = [];
+      let refreshTimer = null;
+
+      function defaultFallbackDataset() {
         return {
-          transactions: [{ ...CONFIG.INITIAL_TRADE }],
-          snapshots: CONFIG.INITIAL_SNAPSHOTS.map((s) => ({ ...s }))
+          points: [{ ts: CONFIG.BUY_TS, price: CONFIG.BUY_PRICE, value: CONFIG.COST_BASIS }],
+          baselineValue: CONFIG.COST_BASIS,
+          axisStartTs: CONFIG.BUY_TS,
+          axisEndTs: CONFIG.BUY_TS + 7 * 3600,
+          source: "OFFLINE"
         };
       }
 
-      function loadState() {
+      async function fetchWithTimeout(url, ms = 6500) {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), ms);
         try {
-          const raw = safeLocalGet(CONFIG.STORAGE_KEY);
-          if (!raw) {
-            const seeded = createDefaultState();
-            safeLocalSet(CONFIG.STORAGE_KEY, JSON.stringify(seeded));
-            return seeded;
+          const res = await fetch(url, { signal: ctrl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } finally {
+          clearTimeout(t);
+        }
+      }
+
+      async function fetchYahooChart(rangeKey) {
+        const cfg = RANGES[rangeKey];
+        const target = `https://query1.finance.yahoo.com/v8/finance/chart/${CONFIG.TICKER}?range=${cfg.yahooRange}&interval=${cfg.interval}&includePrePost=false`;
+        const proxies = [
+          `https://corsproxy.io/?url=${encodeURIComponent(target)}`,
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`,
+          `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`
+        ];
+
+        for (const url of proxies) {
+          try {
+            const json = await fetchWithTimeout(url, 6500);
+            const result = json && json.chart && json.chart.result && json.chart.result[0];
+            if (result && Array.isArray(result.timestamp)) {
+              return result;
+            }
+          } catch {
+            // try next proxy
           }
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed.transactions) || !Array.isArray(parsed.snapshots)) {
-            throw new Error("Invalid state");
+        }
+        throw new Error("All market data proxies failed");
+      }
+
+      function normalizeYahooData(result, rangeKey) {
+        const meta = result.meta || {};
+        const timestamps = result.timestamp || [];
+        const closes = (result.indicators && result.indicators.quote && result.indicators.quote[0] && result.indicators.quote[0].close) || [];
+
+        const raw = [];
+        for (let i = 0; i < timestamps.length; i++) {
+          const price = closes[i];
+          const ts = timestamps[i];
+          if (typeof price === "number" && Number.isFinite(price) && price > 0) {
+            raw.push({ ts, price, value: price * CONFIG.SHARES });
           }
-          return parsed;
+        }
+
+        // Append regularMarketPrice as latest live tick if newer
+        if (typeof meta.regularMarketPrice === "number" && meta.regularMarketPrice > 0) {
+          const mTs = meta.regularMarketTime || Math.floor(Date.now() / 1000);
+          const last = raw[raw.length - 1];
+          if (!last || mTs > last.ts) {
+            raw.push({
+              ts: mTs,
+              price: meta.regularMarketPrice,
+              value: meta.regularMarketPrice * CONFIG.SHARES
+            });
+          } else if (last) {
+            last.price = meta.regularMarketPrice;
+            last.value = meta.regularMarketPrice * CONFIG.SHARES;
+          }
+        }
+
+        // Keep only points on or after the user's purchase time
+        let pts = raw.filter((p) => p.ts >= CONFIG.BUY_TS);
+
+        const buyPoint = {
+          ts: CONFIG.BUY_TS,
+          price: CONFIG.BUY_PRICE,
+          value: CONFIG.COST_BASIS
+        };
+
+        // Determine if this timeframe starts at or before the buy date
+        const firstRawTs = raw.length > 0 ? raw[0].ts : CONFIG.BUY_TS;
+        const includesBuyDate = firstRawTs <= CONFIG.BUY_TS || rangeKey === "MAX";
+
+        if (pts.length === 0) {
+          pts = [buyPoint];
+        } else if (includesBuyDate && pts[0].ts > CONFIG.BUY_TS) {
+          pts.unshift(buyPoint);
+        }
+
+        // Baseline for delta calculation
+        let baselineValue = pts[0].value;
+        if (rangeKey === "1D" && !includesBuyDate && typeof meta.chartPreviousClose === "number" && meta.chartPreviousClose > 0) {
+          baselineValue = meta.chartPreviousClose * CONFIG.SHARES;
+        } else if (includesBuyDate) {
+          baselineValue = CONFIG.COST_BASIS;
+        }
+
+        // Axis bounds (for 1D, span full session like Lightyear so intraday progresses left-to-right)
+        let axisStartTs = pts[0].ts;
+        let axisEndTs = pts[pts.length - 1].ts;
+
+        if (rangeKey === "1D" && meta.currentTradingPeriod && meta.currentTradingPeriod.regular) {
+          const reg = meta.currentTradingPeriod.regular;
+          axisStartTs = Math.max(reg.start, includesBuyDate ? CONFIG.BUY_TS : reg.start);
+          axisEndTs = Math.max(reg.end, pts[pts.length - 1].ts);
+          if (axisEndTs <= axisStartTs) axisEndTs = axisStartTs + 3600;
+        }
+
+        return {
+          points: pts,
+          baselineValue,
+          axisStartTs,
+          axisEndTs,
+          source: "LIVE"
+        };
+      }
+
+      async function loadRange(rangeKey, silent = false) {
+        activeRange = rangeKey;
+        hoverIndex = null;
+
+        document.querySelectorAll(".range-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-range") === rangeKey);
+        });
+
+        if (!silent) {
+          $("ly-status").textContent = "SYNCING";
+        }
+
+        try {
+          const result = await fetchYahooChart(rangeKey);
+          let ds = normalizeYahooData(result, rangeKey);
+
+          // If a longer range only has 1 point because position was opened today,
+          // reuse today's intraday points if we already have them
+          if (ds.points.length < 2 && rangeKey !== "1D") {
+            const intraday = seriesCache["1D"] || normalizeYahooData(await fetchYahooChart("1D"), "1D");
+            seriesCache["1D"] = intraday;
+            if (intraday.points.length >= 2) {
+              ds = {
+                ...intraday,
+                axisStartTs: intraday.points[0].ts,
+                axisEndTs: intraday.points[intraday.points.length - 1].ts
+              };
+            }
+          }
+
+          seriesCache[rangeKey] = ds;
+          currentDataset = ds;
+          safeLocalSet(CONFIG.CACHE_KEY, JSON.stringify({ rangeKey, ds, savedAt: Date.now() }));
+          updateUI();
         } catch {
-          const seeded = createDefaultState();
-          safeLocalSet(CONFIG.STORAGE_KEY, JSON.stringify(seeded));
-          return seeded;
+          // Try cached data before falling back to initial trade
+          if (seriesCache[rangeKey]) {
+            currentDataset = { ...seriesCache[rangeKey], source: "CACHED" };
+          } else {
+            const rawCache = safeLocalGet(CONFIG.CACHE_KEY);
+            if (rawCache) {
+              try {
+                const parsed = JSON.parse(rawCache);
+                if (parsed && parsed.ds && Array.isArray(parsed.ds.points)) {
+                  currentDataset = { ...parsed.ds, source: "CACHED" };
+                }
+              } catch { /* ignore */ }
+            }
+          }
+          if (!currentDataset) {
+            currentDataset = defaultFallbackDataset();
+          }
+          updateUI();
         }
       }
 
-      function saveState() {
-        safeLocalSet(CONFIG.STORAGE_KEY, JSON.stringify(state));
-      }
-
-      let state = loadState();
-      let chartMode = "history";
-      let chartHitPoints = [];
-
       // =========================================================================
-      // PORTFOLIO MATH
+      // UI UPDATES (KPI + LIGHTYEAR HEADER + SMOOTH CANVAS CHART)
       // =========================================================================
-      function sortedTransactions() {
-        return [...state.transactions].sort((a, b) => a.date.localeCompare(b.date));
+      function updateHeaderDisplay(point) {
+        const ds = currentDataset || defaultFallbackDataset();
+        const latest = ds.points[ds.points.length - 1];
+        const active = point || latest;
+        const base = ds.baselineValue || CONFIG.COST_BASIS;
+
+        const diff = cleanZero(active.value - base);
+        const pct = base > 0 ? cleanZero((diff / base) * 100) : 0;
+
+        $("ly-val").textContent = fmtEurEE(active.value);
+
+        const arrowEl = $("ly-arrow");
+        const changeEl = $("ly-change");
+        const periodEl = $("ly-period");
+
+        let cls = "flat";
+        let arrow = "→";
+        if (diff > 0) { cls = "pos"; arrow = "↑"; }
+        else if (diff < 0) { cls = "neg"; arrow = "↓"; }
+
+        arrowEl.className = cls;
+        arrowEl.textContent = arrow;
+
+        changeEl.className = cls;
+        const absDiffStr = fmtEurEE(Math.abs(diff));
+        changeEl.textContent = `${fmtPctEE(pct)} (${diff < 0 ? "-" : ""}${absDiffStr})`;
+
+        if (point) {
+          periodEl.textContent = activeRange === "1D" || activeRange === "1W"
+            ? fmtDateFull(active.ts, true)
+            : fmtDateFull(active.ts, false);
+        } else {
+          periodEl.textContent = RANGES[activeRange].label;
+        }
       }
 
-      function sortedSnapshots() {
-        return [...state.snapshots].sort((a, b) => a.date.localeCompare(b.date));
+      function updateKPIs() {
+        const ds = currentDataset || defaultFallbackDataset();
+        const latest = ds.points[ds.points.length - 1];
+
+        $("kpi-value").textContent = fmtEurCard(latest.value);
+        $("kpi-price-sub").textContent = `€${latest.price.toFixed(2)}/sh (${fmtDateFull(latest.ts, false)})`;
+
+        $("kpi-invested").textContent = fmtEurCard(CONFIG.COST_BASIS);
+        $("kpi-fees-sub").textContent = `Fees: ${fmtEurCard(CONFIG.FEES)}`;
+
+        $("kpi-shares").textContent = CONFIG.SHARES.toFixed(9);
+        $("kpi-avg-sub").textContent = `Avg buy: €${CONFIG.BUY_PRICE.toFixed(2)}`;
+
+        $("ly-status").textContent = ds.source === "LIVE"
+          ? `LIVE · ${fmtTimeHHMM(latest.ts)}`
+          : ds.source;
       }
 
-      function computePortfolio(asOfDate = null) {
-        let shares = 0;
-        let costBasis = 0;
-        let totalFees = 0;
+      function updateUI() {
+        updateKPIs();
+        updateHeaderDisplay(null);
+        drawChart();
+      }
 
-        for (const tx of sortedTransactions()) {
-          if (asOfDate && tx.date > asOfDate) continue;
-          const s = Number(tx.shares) || 0;
-          const total = Number(tx.totalEur) || 0;
-          const fee = Number(tx.feeEur) || 0;
-          totalFees += fee;
+      // Monotone cubic Hermite spline (smooth like Lightyear, zero overshoot)
+      function traceSmoothPath(ctx, coords) {
+        const n = coords.length;
+        if (n === 0) return;
+        ctx.beginPath();
+        ctx.moveTo(coords[0].x, coords[0].y);
+        if (n === 1) return;
+        if (n === 2) {
+          ctx.lineTo(coords[1].x, coords[1].y);
+          return;
+        }
 
-          if (tx.type === "BUY") {
-            shares += s;
-            costBasis += total + fee;
-          } else if (tx.type === "SELL" && shares > 0) {
-            const sellRatio = Math.min(1, s / shares);
-            costBasis -= costBasis * sellRatio;
-            shares = Math.max(0, shares - s);
+        const dx = new Array(n - 1);
+        const dy = new Array(n - 1);
+        const slope = new Array(n - 1);
+        for (let i = 0; i < n - 1; i++) {
+          dx[i] = coords[i + 1].x - coords[i].x;
+          dy[i] = coords[i + 1].y - coords[i].y;
+          slope[i] = dx[i] !== 0 ? dy[i] / dx[i] : 0;
+        }
+
+        const m = new Array(n);
+        m[0] = slope[0];
+        m[n - 1] = slope[n - 2];
+        for (let i = 1; i < n - 1; i++) {
+          if (slope[i - 1] * slope[i] <= 0) {
+            m[i] = 0;
+          } else {
+            const w1 = dx[i - 1] + 2 * dx[i];
+            const w2 = 2 * dx[i - 1] + dx[i];
+            m[i] = (w1 + w2) / (w1 / slope[i - 1] + w2 / slope[i]);
           }
         }
 
-        const snaps = sortedSnapshots();
-        let latestPrice = CONFIG.INITIAL_TRADE.priceEur;
-        let latestDate = CONFIG.INITIAL_TRADE.date;
-
-        if (snaps.length > 0) {
-          const last = snaps[snaps.length - 1];
-          latestPrice = Number(last.priceEur) || latestPrice;
-          latestDate = last.date;
-        }
-
-        const currentValue = shares * latestPrice;
-        const pnl = currentValue - costBasis;
-        const pnlPct = costBasis > 0 ? (pnl / costBasis) * 100 : 0;
-        const avgBuy = shares > 0 ? costBasis / shares : 0;
-
-        return { shares, costBasis, totalFees, latestPrice, latestDate, currentValue, pnl, pnlPct, avgBuy };
-      }
-
-      // =========================================================================
-      // RENDERING
-      // =========================================================================
-      function renderAll() {
-        const p = computePortfolio();
-
-        $("kpi-value").textContent = fmtEur(p.currentValue);
-        $("kpi-price-sub").textContent = `€${p.latestPrice.toFixed(2)}/sh (${p.latestDate})`;
-
-        $("kpi-invested").textContent = fmtEur(p.costBasis);
-        $("kpi-fees-sub").textContent = `Fees: ${fmtEur(p.totalFees)}`;
-
-        const pnlEl = $("kpi-pnl");
-        const pctEl = $("kpi-pnl-pct");
-        pnlEl.textContent = fmtEur(p.pnl, true);
-        pctEl.textContent = fmtPct(p.pnlPct);
-        pnlEl.classList.remove("pos", "neg");
-        pctEl.classList.remove("pos", "neg");
-        pnlEl.classList.add(p.pnl >= 0 ? "pos" : "neg");
-        pctEl.classList.add(p.pnl >= 0 ? "pos" : "neg");
-
-        $("kpi-shares").textContent = fmtShares(p.shares);
-        $("kpi-avg-sub").textContent = `Avg buy: ${fmtEur(p.avgBuy)}`;
-
-        renderSnapshotsTable();
-        renderTransactionsTable();
-        renderChart();
-      }
-
-      function renderSnapshotsTable() {
-        const snaps = sortedSnapshots().reverse();
-        $("snap-count").textContent = `${snaps.length} price snapshot${snaps.length === 1 ? "" : "s"} recorded`;
-        const tbody = $("snap-tbody");
-        tbody.innerHTML = "";
-
-        for (const s of snaps) {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${s.date}</td>
-            <td class="num">€${Number(s.priceEur).toFixed(2)}</td>
-            <td class="num"><button type="button" class="danger btn-xs" data-del-snap="${s.date}">Del</button></td>
-          `;
-          tbody.appendChild(tr);
+        for (let i = 0; i < n - 1; i++) {
+          const step = dx[i] / 3;
+          const cp1x = coords[i].x + step;
+          const cp1y = coords[i].y + m[i] * step;
+          const cp2x = coords[i + 1].x - step;
+          const cp2y = coords[i + 1].y - m[i + 1] * step;
+          ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, coords[i + 1].x, coords[i + 1].y);
         }
       }
 
-      function renderTransactionsTable() {
-        const txs = sortedTransactions().reverse();
-        const tbody = $("tx-tbody");
-        tbody.innerHTML = "";
-
-        for (const tx of txs) {
-          const tr = document.createElement("tr");
-          const badgeClass = tx.type === "SELL" ? "sell" : "buy";
-          const dateStr = tx.time ? `${tx.date} ${tx.time}` : tx.date;
-          tr.innerHTML = `
-            <td>${dateStr}</td>
-            <td><span class="badge ${badgeClass}">${tx.type}</span></td>
-            <td class="num">${fmtShares(tx.shares)}</td>
-            <td class="num">€${Number(tx.priceEur).toFixed(2)}</td>
-            <td class="num">${fmtEur(tx.totalEur)}</td>
-            <td class="num">${fmtEur(tx.feeEur || 0)}</td>
-            <td class="num"><button type="button" class="danger btn-xs" data-del-tx="${tx.id}">Del</button></td>
-          `;
-          tbody.appendChild(tr);
-        }
-      }
-
-      // =========================================================================
-      // CANVAS CHART
-      // =========================================================================
-      function buildSeries() {
-        if (chartMode === "history") {
-          return sortedSnapshots().map((s) => {
-            const pos = computePortfolio(s.date);
-            return {
-              label: s.date,
-              value: pos.shares * Number(s.priceEur),
-              baseline: pos.costBasis,
-              extra: `Price €${Number(s.priceEur).toFixed(2)}`
-            };
-          });
-        }
-
-        const p = computePortfolio();
-        const years = Number($("sl-years").value);
-        const annualRate = Number($("sl-rate").value) / 100;
-        const monthly = Number($("sl-monthly").value);
-        const monthlyRate = Math.pow(1 + annualRate, 1 / 12) - 1;
-
-        $("lbl-years").textContent = `${years} yr${years === 1 ? "" : "s"}`;
-        $("lbl-rate").textContent = `${(annualRate * 100).toFixed(1)}%`;
-        $("lbl-monthly").textContent = `€${monthly}`;
-
-        const startYear = new Date().getFullYear();
-        let val = p.currentValue;
-        let contrib = p.costBasis;
-        const pts = [{ label: `${startYear}`, value: val, baseline: contrib, extra: "Start" }];
-
-        for (let y = 1; y <= years; y++) {
-          for (let m = 0; m < 12; m++) {
-            val = val * (1 + monthlyRate) + monthly;
-            contrib += monthly;
-          }
-          pts.push({ label: `${startYear + y}`, value: val, baseline: contrib, extra: `Year ${y}` });
-        }
-
-        const last = pts[pts.length - 1];
-        const gain = last.value - last.baseline;
-        $("proj-end-val").textContent = fmtEur(last.value);
-        $("proj-contrib").textContent = fmtEur(last.baseline);
-        const gainEl = $("proj-gain");
-        gainEl.textContent = fmtEur(gain, true);
-        gainEl.className = `v ${gain >= 0 ? "pos" : "neg"}`;
-
-        return pts;
-      }
-
-      function renderChart() {
-        const canvas = $("chart-canvas");
+      function drawChart() {
+        const canvas = $("ly-canvas");
         const rect = canvas.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;
 
@@ -1160,174 +886,179 @@
 
         const W = rect.width;
         const H = rect.height;
-        const pad = { top: 20, right: 20, bottom: 32, left: 66 };
+        const pad = { top: 38, right: 16, bottom: 30, left: 8 };
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
 
-        ctx.fillStyle = "#0b0b0c";
-        ctx.fillRect(0, 0, W, H);
+        ctx.clearRect(0, 0, W, H);
 
-        const pts = buildSeries();
-        chartHitPoints = [];
+        const ds = currentDataset || defaultFallbackDataset();
+        const pts = ds.points;
+        if (!pts || pts.length === 0) return;
 
-        if (pts.length === 0) {
-          ctx.fillStyle = "#71717a";
-          ctx.font = "12px monospace";
-          ctx.fillText("No data points yet.", pad.left, pad.top + 20);
-          return;
-        }
+        // Y bounds
+        let minVal = Infinity;
+        let maxVal = -Infinity;
+        let minIdx = 0;
+        let maxIdx = 0;
 
-        let minY = Infinity;
-        let maxY = -Infinity;
-        for (const pt of pts) {
-          minY = Math.min(minY, pt.value, pt.baseline);
-          maxY = Math.max(maxY, pt.value, pt.baseline);
-        }
+        pts.forEach((p, i) => {
+          if (p.value < minVal) { minVal = p.value; minIdx = i; }
+          if (p.value > maxVal) { maxVal = p.value; maxIdx = i; }
+        });
 
-        if (minY === maxY) {
-          const margin = Math.max(2, maxY * 0.1);
-          minY = Math.max(0, minY - margin);
-          maxY = maxY + margin;
+        let yMin = minVal;
+        let yMax = maxVal;
+        if (Math.abs(yMax - yMin) < 0.0001) {
+          yMin -= 0.5;
+          yMax += 0.5;
         } else {
-          const span = maxY - minY;
-          minY = Math.max(0, minY - span * 0.12);
-          maxY = maxY + span * 0.12;
+          const span = yMax - yMin;
+          yMin -= span * 0.14;
+          yMax += span * 0.14;
         }
 
-        const xAt = (i) => pts.length === 1
-          ? pad.left + plotW / 2
-          : pad.left + (i / (pts.length - 1)) * plotW;
+        // X bounds
+        const startTs = ds.axisStartTs || pts[0].ts;
+        const endTs = Math.max(ds.axisEndTs || pts[pts.length - 1].ts, startTs + 1);
 
-        const yAt = (v) => pad.top + (1 - (v - minY) / (maxY - minY)) * plotH;
+        const xForTs = (ts) => {
+          if (pts.length === 1 && activeRange !== "1D") return pad.left + plotW * 0.5;
+          const ratio = Math.max(0, Math.min(1, (ts - startTs) / (endTs - startTs)));
+          return pad.left + ratio * plotW;
+        };
 
-        const ticks = 4;
-        ctx.font = "11px monospace";
-        ctx.textAlign = "right";
-        ctx.textBaseline = "middle";
+        const yForVal = (v) => pad.top + (1 - (v - yMin) / (yMax - yMin)) * plotH;
 
-        for (let i = 0; i <= ticks; i++) {
-          const ratio = i / ticks;
-          const val = maxY - ratio * (maxY - minY);
-          const y = Math.round(pad.top + ratio * plotH) + 0.5;
+        const coords = pts.map((p) => ({
+          x: xForTs(p.ts),
+          y: yForVal(p.value),
+          pt: p
+        }));
+        renderedPoints = coords;
 
-          ctx.strokeStyle = "#1e1e22";
+        // Bottom X-axis labels (5 evenly spaced timestamps like Lightyear)
+        const tickCount = 5;
+        ctx.font = "12px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = "#6e6e7a";
+        ctx.textBaseline = "bottom";
+
+        for (let i = 0; i < tickCount; i++) {
+          const ratio = i / (tickCount - 1);
+          const ts = startTs + ratio * (endTs - startTs);
+          const x = pad.left + ratio * plotW;
+
+          if (i === 0) ctx.textAlign = "left";
+          else if (i === tickCount - 1) ctx.textAlign = "right";
+          else ctx.textAlign = "center";
+
+          let label;
+          if (activeRange === "1D") {
+            label = fmtTimeHHMM(ts);
+          } else if (activeRange === "5Y" || activeRange === "MAX") {
+            label = fmtDateShort(ts, true);
+          } else {
+            label = fmtDateShort(ts, false);
+          }
+          ctx.fillText(label, x, H - 4);
+        }
+
+        // Smooth main line
+        if (coords.length > 1) {
+          traceSmoothPath(ctx, coords);
+          ctx.strokeStyle = "#9aa4f8";
+          ctx.lineWidth = 2;
+          ctx.lineJoin = "round";
+          ctx.lineCap = "round";
+          ctx.stroke();
+        }
+
+        // High & Low callout ticks (exact Lightyear style)
+        ctx.font = "13px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = "#e4e4e7";
+        ctx.strokeStyle = "#71717a";
+        ctx.lineWidth = 1;
+
+        const drawMarkerLabel = (coord, text, above) => {
+          const w = ctx.measureText(text).width;
+          const tx = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, coord.x));
+          const tickStart = above ? coord.y - 7 : coord.y + 7;
+          const tickEnd = above ? coord.y - 13 : coord.y + 13;
+
+          ctx.beginPath();
+          ctx.moveTo(coord.x, tickStart);
+          ctx.lineTo(coord.x, tickEnd);
+          ctx.stroke();
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = above ? "bottom" : "top";
+          ctx.fillText(text, tx, above ? tickEnd - 4 : tickEnd + 4);
+        };
+
+        if (maxVal - minVal >= 0.005) {
+          drawMarkerLabel(coords[maxIdx], fmtEurEE(maxVal), true);
+          drawMarkerLabel(coords[minIdx], fmtEurEE(minVal), false);
+        } else {
+          drawMarkerLabel(coords[coords.length - 1], fmtEurEE(maxVal), true);
+        }
+
+        // Endpoint dot
+        const lastCoord = coords[coords.length - 1];
+        ctx.beginPath();
+        ctx.arc(lastCoord.x, lastCoord.y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#a6aefb";
+        ctx.fill();
+
+        // Interactive hover scrub hairline + active dot
+        if (hoverIndex !== null && coords[hoverIndex]) {
+          const hc = coords[hoverIndex];
+          ctx.save();
+          ctx.strokeStyle = "#3f3f4a";
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.moveTo(pad.left, y);
-          ctx.lineTo(W - pad.right, y);
+          ctx.moveTo(Math.round(hc.x) + 0.5, pad.top - 10);
+          ctx.lineTo(Math.round(hc.x) + 0.5, H - pad.bottom);
           ctx.stroke();
+          ctx.restore();
 
-          ctx.fillStyle = "#71717a";
-          ctx.fillText(`€${val.toFixed(val >= 1000 ? 0 : 2)}`, pad.left - 8, y);
-        }
-
-        ctx.textAlign = "center";
-        ctx.textBaseline = "top";
-        ctx.fillStyle = "#71717a";
-        const maxLabels = Math.min(pts.length, Math.max(2, Math.floor(plotW / 85)));
-        const step = pts.length <= maxLabels ? 1 : Math.ceil((pts.length - 1) / (maxLabels - 1));
-        for (let i = 0; i < pts.length; i += step) {
-          ctx.fillText(pts[i].label, xAt(i), H - pad.bottom + 10);
-        }
-        if (pts.length > 1 && (pts.length - 1) % step !== 0) {
-          ctx.fillText(pts[pts.length - 1].label, xAt(pts.length - 1), H - pad.bottom + 10);
-        }
-
-        ctx.save();
-        ctx.strokeStyle = "#52525b";
-        ctx.lineWidth = 1.5;
-        ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        if (pts.length === 1) {
-          const y = yAt(pts[0].baseline);
-          ctx.moveTo(pad.left, y);
-          ctx.lineTo(W - pad.right, y);
-        } else {
-          pts.forEach((pt, i) => {
-            const x = xAt(i);
-            const y = yAt(pt.baseline);
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-        }
-        ctx.stroke();
-        ctx.restore();
-
-        const lastPt = pts[pts.length - 1];
-        const lineColor = lastPt.value >= lastPt.baseline ? "#22c55e" : "#ef4444";
-
-        if (pts.length > 1) {
-          ctx.strokeStyle = lineColor;
-          ctx.lineWidth = 2;
           ctx.beginPath();
-          pts.forEach((pt, i) => {
-            const x = xAt(i);
-            const y = yAt(pt.value);
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
+          ctx.arc(hc.x, hc.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#050507";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#ffffff";
           ctx.stroke();
         }
-
-        pts.forEach((pt, i) => {
-          const x = xAt(i);
-          const y = yAt(pt.value);
-          chartHitPoints.push({ x, y, pt });
-
-          if (pts.length <= 35 || i === 0 || i === pts.length - 1) {
-            ctx.fillStyle = "#0b0b0c";
-            ctx.strokeStyle = lineColor;
-            ctx.lineWidth = 2;
-            ctx.fillRect(x - 3, y - 3, 6, 6);
-            ctx.strokeRect(x - 3, y - 3, 6, 6);
-          }
-        });
       }
 
-      function handleChartHover(e) {
-        const tooltip = $("chart-tooltip");
-        if (chartHitPoints.length === 0) {
-          tooltip.classList.add("hidden");
-          return;
-        }
-        const rect = $("chart-canvas").getBoundingClientRect();
-        const mx = e.clientX - rect.left;
+      function scrubAtClientX(clientX) {
+        if (!renderedPoints.length) return;
+        const rect = $("ly-canvas").getBoundingClientRect();
+        const x = clientX - rect.left;
 
-        let closest = null;
+        let bestIdx = 0;
         let bestDist = Infinity;
-        for (const hp of chartHitPoints) {
-          const d = Math.abs(hp.x - mx);
+        for (let i = 0; i < renderedPoints.length; i++) {
+          const d = Math.abs(renderedPoints[i].x - x);
           if (d < bestDist) {
             bestDist = d;
-            closest = hp;
+            bestIdx = i;
           }
         }
+        hoverIndex = bestIdx;
+        updateHeaderDisplay(renderedPoints[bestIdx].pt);
+        drawChart();
+      }
 
-        if (!closest || bestDist > 40) {
-          tooltip.classList.add("hidden");
-          return;
-        }
-
-        const { pt, x, y } = closest;
-        const diff = pt.value - pt.baseline;
-        const diffCls = diff >= 0 ? "pos" : "neg";
-        tooltip.innerHTML = `
-          <div><strong>${pt.label}</strong> <span class="dim">${pt.extra}</span></div>
-          <div>Value: ${fmtEur(pt.value)}</div>
-          <div>Cost:  ${fmtEur(pt.baseline)}</div>
-          <div class="${diffCls}">P&amp;L:   ${fmtEur(diff, true)}</div>
-        `;
-        tooltip.classList.remove("hidden");
-
-        const tw = tooltip.offsetWidth;
-        const left = x + 12 + tw > rect.width ? Math.max(6, x - tw - 12) : x + 12;
-        const top = Math.max(6, Math.min(rect.height - tooltip.offsetHeight - 6, y - 20));
-        tooltip.style.left = `${left}px`;
-        tooltip.style.top = `${top}px`;
+      function clearScrub() {
+        if (hoverIndex === null) return;
+        hoverIndex = null;
+        updateHeaderDisplay(null);
+        drawChart();
       }
 
       // =========================================================================
-      // AUTHENTICATION
+      // AUTHENTICATION & BOOT
       // =========================================================================
       function unlockApp() {
         safeSessionSet(CONFIG.SESSION_KEY, "1");
@@ -1335,23 +1066,17 @@
         $("app").classList.remove("hidden");
         $("login-error").textContent = "";
         $("pw-input").value = "";
-        $("snap-date").value = todayISO();
-        $("tx-date").value = todayISO();
-        renderAll();
+
+        currentDataset = defaultFallbackDataset();
+        updateUI();
+        loadRange(activeRange);
+
+        if (refreshTimer) clearInterval(refreshTimer);
+        refreshTimer = setInterval(() => {
+          if (activeRange === "1D") loadRange("1D", true);
+        }, 60000);
       }
 
-      function lockApp() {
-        safeSessionRemove(CONFIG.SESSION_KEY);
-        $("app").classList.add("hidden");
-        $("lock-screen").classList.remove("hidden");
-        $("pw-input").type = "password";
-        $("toggle-pw-btn").textContent = "Show";
-        $("pw-input").focus();
-      }
-
-      // =========================================================================
-      // EVENT LISTENERS
-      // =========================================================================
       $("toggle-pw-btn").addEventListener("click", () => {
         const input = $("pw-input");
         const isHidden = input.type === "password";
@@ -1376,189 +1101,26 @@
         }
       });
 
-      $("lock-btn").addEventListener("click", lockApp);
-
-      $("tab-history").addEventListener("click", () => {
-        chartMode = "history";
-        $("tab-history").classList.add("active");
-        $("tab-projection").classList.remove("active");
-        $("projection-panel").classList.add("hidden");
-        renderChart();
+      $("ly-ranges").addEventListener("click", (e) => {
+        const btn = e.target.closest(".range-btn");
+        if (!btn) return;
+        const r = btn.getAttribute("data-range");
+        if (r && r !== activeRange) loadRange(r);
       });
 
-      $("tab-projection").addEventListener("click", () => {
-        chartMode = "projection";
-        $("tab-projection").classList.add("active");
-        $("tab-history").classList.remove("active");
-        $("projection-panel").classList.remove("hidden");
-        renderChart();
-      });
+      const canvas = $("ly-canvas");
+      canvas.addEventListener("mousemove", (e) => scrubAtClientX(e.clientX));
+      canvas.addEventListener("mouseleave", clearScrub);
+      canvas.addEventListener("touchstart", (e) => {
+        if (e.touches[0]) scrubAtClientX(e.touches[0].clientX);
+      }, { passive: true });
+      canvas.addEventListener("touchmove", (e) => {
+        if (e.touches[0]) scrubAtClientX(e.touches[0].clientX);
+      }, { passive: true });
+      canvas.addEventListener("touchend", clearScrub);
 
-      ["sl-years", "sl-rate", "sl-monthly"].forEach((id) => {
-        $(id).addEventListener("input", renderChart);
-      });
-
-      $("chart-canvas").addEventListener("mousemove", handleChartHover);
-      $("chart-canvas").addEventListener("mouseleave", () => {
-        $("chart-tooltip").classList.add("hidden");
-      });
       window.addEventListener("resize", () => {
-        if (!$("app").classList.contains("hidden")) renderChart();
-      });
-
-      $("snapshot-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const date = $("snap-date").value;
-        const priceEur = Number($("snap-price").value);
-        if (!date || !(priceEur > 0)) return;
-
-        const existing = state.snapshots.find((s) => s.date === date);
-        if (existing) existing.priceEur = priceEur;
-        else state.snapshots.push({ date, priceEur });
-
-        saveState();
-        $("snap-price").value = "";
-        renderAll();
-      });
-
-      $("snap-tbody").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-del-snap]");
-        if (!btn) return;
-        const date = btn.getAttribute("data-del-snap");
-        state.snapshots = state.snapshots.filter((s) => s.date !== date);
-        saveState();
-        renderAll();
-      });
-
-      $("tx-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const type = $("tx-type").value;
-        const date = $("tx-date").value;
-        const totalEur = Number($("tx-amount").value);
-        const priceEur = Number($("tx-price").value);
-        const rawShares = $("tx-shares").value.trim();
-        if (!date || !(totalEur > 0) || !(priceEur > 0)) return;
-
-        const shares = rawShares !== "" && Number(rawShares) > 0
-          ? Number(rawShares)
-          : totalEur / priceEur;
-
-        state.transactions.push({
-          id: `tx-${Date.now()}`,
-          date,
-          type,
-          shares,
-          priceEur,
-          totalEur,
-          feeEur: 0
-        });
-
-        if (!state.snapshots.some((s) => s.date === date)) {
-          state.snapshots.push({ date, priceEur });
-        }
-
-        saveState();
-        $("tx-amount").value = "";
-        $("tx-price").value = "";
-        $("tx-shares").value = "";
-        renderAll();
-      });
-
-      $("tx-tbody").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-del-tx]");
-        if (!btn) return;
-        const id = btn.getAttribute("data-del-tx");
-        state.transactions = state.transactions.filter((t) => t.id !== id);
-        saveState();
-        renderAll();
-      });
-
-      $("reset-btn").addEventListener("click", () => {
-        if (!confirm("Reset all transactions and snapshots back to the hardcoded default fill?")) return;
-        state = createDefaultState();
-        saveState();
-        renderAll();
-      });
-
-      document.querySelectorAll("[data-close]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          $(btn.getAttribute("data-close")).classList.add("hidden");
-        });
-      });
-
-      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-        backdrop.addEventListener("click", (e) => {
-          if (e.target === backdrop) backdrop.classList.add("hidden");
-        });
-      });
-
-      $("open-hash-btn").addEventListener("click", () => {
-        $("hash-input").value = "";
-        $("hash-output").textContent = "Waiting for input...";
-        $("hash-output").classList.add("dim");
-        $("hash-status").textContent = "";
-        $("hash-modal").classList.remove("hidden");
-        $("hash-input").focus();
-      });
-
-      $("hash-input").addEventListener("input", async () => {
-        const val = $("hash-input").value;
-        $("hash-status").textContent = "";
-        if (!val) {
-          $("hash-output").textContent = "Waiting for input...";
-          $("hash-output").classList.add("dim");
-          return;
-        }
-        const hex = await sha256Hex(val);
-        $("hash-output").textContent = hex;
-        $("hash-output").classList.remove("dim");
-      });
-
-      $("copy-hash-btn").addEventListener("click", async () => {
-        const txt = $("hash-output").textContent;
-        if (!/^[0-9a-f]{64}$/.test(txt)) {
-          $("hash-status").textContent = "Type a password first.";
-          return;
-        }
-        await navigator.clipboard.writeText(txt);
-        $("hash-status").textContent = "Hash copied to clipboard.";
-      });
-
-      $("open-io-btn").addEventListener("click", () => {
-        $("io-textarea").value = JSON.stringify(state, null, 2);
-        $("io-status").textContent = "";
-        $("io-modal").classList.remove("hidden");
-      });
-
-      $("copy-json-btn").addEventListener("click", async () => {
-        await navigator.clipboard.writeText($("io-textarea").value);
-        $("io-status").textContent = "JSON copied to clipboard.";
-      });
-
-      $("download-json-btn").addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `vwce-tracker-${todayISO()}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        $("io-status").textContent = "Downloaded JSON backup.";
-      });
-
-      $("import-json-btn").addEventListener("click", () => {
-        try {
-          const parsed = JSON.parse($("io-textarea").value);
-          if (!Array.isArray(parsed.transactions) || !Array.isArray(parsed.snapshots)) {
-            throw new Error("JSON must contain transactions[] and snapshots[] arrays.");
-          }
-          state = parsed;
-          saveState();
-          renderAll();
-          $("io-status").textContent = "Imported successfully.";
-        } catch (err) {
-          $("io-status").textContent = `Import failed: ${err.message}`;
-        }
+        if (!$("app").classList.contains("hidden")) drawChart();
       });
 
       if (safeSessionGet(CONFIG.SESSION_KEY) === "1") {
