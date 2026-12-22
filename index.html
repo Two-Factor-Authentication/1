@@ -266,3 +266,1305 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin: 0;
+    }
+
+    .tab-group {
+      display: flex;
+    }
+
+    .tab-btn {
+      padding: 6px 12px;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+    }
+
+    .tab-btn + .tab-btn {
+      border-left: none;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+      font-weight: 700;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    #chart-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 8px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .proj-controls {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .slider-label strong {
+      color: var(--ink);
+    }
+
+    input[type="range"] {
+      padding: 0;
+      border: none;
+      background: transparent;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+
+    .proj-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mini-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+    }
+
+    .mini-box .k {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .mini-box .v {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 5px;
+    }
+
+    .form-row-5 {
+      display: grid;
+      grid-template-columns: 110px 1fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .quick-links {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    td.num, th.num {
+      text-align: right;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      text-transform: uppercase;
+    }
+
+    .badge.buy {
+      color: var(--pos);
+      border-color: #166534;
+    }
+
+    .badge.sell {
+      color: var(--neg);
+      border-color: #7f1d1d;
+    }
+
+    .btn-xs {
+      padding: 4px 8px;
+      font-size: 10px;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--dim);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-body p {
+      margin: 0 0 12px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .code-out {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+      word-break: break-all;
+      min-height: 40px;
+      margin-bottom: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-note {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--pos);
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .form-row-5 { grid-template-columns: repeat(2, 1fr); }
+      .proj-controls, .proj-summary { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOCK SCREEN -->
+  <section id="lock-screen">
+    <div class="lock-box">
+      <div class="lock-tag">IE00BK5BQT80 // XETRA EUR</div>
+      <h1 class="lock-title">VWCE POSITION TRACKER</h1>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="pw-input">Password</label>
+          <div class="pw-row">
+            <input id="pw-input" type="password" placeholder="Enter password" autofocus required />
+            <button type="button" id="toggle-pw-btn">Show</button>
+          </div>
+        </div>
+        <button type="submit" class="primary" style="width:100%;">Unlock</button>
+        <div id="login-error" class="error-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <main id="app" class="hidden">
+    <header>
+      <div>
+        <div class="brand-sub">Vanguard FTSE All-World UCITS ETF (Acc) · IE00BK5BQT80</div>
+        <h1 class="brand-title">€VWCE // TRACKER</h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="open-hash-btn">Password / Hash</button>
+        <button type="button" id="open-io-btn">Export / Import</button>
+        <button type="button" id="lock-btn">Lock</button>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="card">
+        <div class="kpi-label">Current Value</div>
+        <div id="kpi-value" class="kpi-val">€0.00</div>
+        <div id="kpi-price-sub" class="kpi-sub">Price: €0.00</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Net Invested</div>
+        <div id="kpi-invested" class="kpi-val">€0.00</div>
+        <div id="kpi-fees-sub" class="kpi-sub">Fees: €0.00</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Unrealized P&amp;L</div>
+        <div id="kpi-pnl" class="kpi-val">€0.00</div>
+        <div id="kpi-pnl-pct" class="kpi-sub">0.00%</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Shares Held</div>
+        <div id="kpi-shares" class="kpi-val">0.000000000</div>
+        <div id="kpi-avg-sub" class="kpi-sub">Avg buy: €0.00</div>
+      </div>
+    </section>
+
+    <!-- CHART + PRICE UPDATER -->
+    <section class="grid-2">
+      <div class="card">
+        <div class="panel-head">
+          <h2 class="panel-title">Performance</h2>
+          <div class="tab-group">
+            <button type="button" id="tab-history" class="tab-btn active">History</button>
+            <button type="button" id="tab-projection" class="tab-btn">Projection</button>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="chart-canvas"></canvas>
+          <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+        </div>
+
+        <div id="projection-panel" class="hidden">
+          <div class="proj-controls">
+            <div>
+              <div class="slider-label"><span>Horizon</span><strong id="lbl-years">10 yrs</strong></div>
+              <input id="sl-years" type="range" min="1" max="30" step="1" value="10" />
+            </div>
+            <div>
+              <div class="slider-label"><span>Annual Return</span><strong id="lbl-rate">7.0%</strong></div>
+              <input id="sl-rate" type="range" min="1" max="15" step="0.5" value="7" />
+            </div>
+            <div>
+              <div class="slider-label"><span>Monthly Add</span><strong id="lbl-monthly">€0</strong></div>
+              <input id="sl-monthly" type="range" min="0" max="500" step="10" value="0" />
+            </div>
+          </div>
+          <div class="proj-summary">
+            <div class="mini-box">
+              <div class="k">Projected Value</div>
+              <div id="proj-end-val" class="v">€0.00</div>
+            </div>
+            <div class="mini-box">
+              <div class="k">Total Contributed</div>
+              <div id="proj-contrib" class="v">€0.00</div>
+            </div>
+            <div class="mini-box">
+              <div class="k">Projected Gain</div>
+              <div id="proj-gain" class="v pos">€0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="panel-head">
+          <h2 class="panel-title">Update VWCE Price</h2>
+        </div>
+        <form id="snapshot-form">
+          <div class="field">
+            <label for="snap-date">Date</label>
+            <input id="snap-date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="snap-price">Share Price (EUR)</label>
+            <input id="snap-price" type="number" step="0.01" min="0.01" placeholder="169.22" required />
+          </div>
+          <button type="submit" class="primary" style="width:100%;">Save Price Snapshot</button>
+        </form>
+
+        <div class="quick-links">
+          <div>Check latest XETRA EUR price:</div>
+          <div>
+            <a href="https://finance.yahoo.com/quote/VWCE.DE/" target="_blank" rel="noopener noreferrer">Yahoo Finance (VWCE.DE)</a>
+            &nbsp;·&nbsp;
+            <a href="https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80" target="_blank" rel="noopener noreferrer">justETF</a>
+          </div>
+          <div id="snap-count" class="dim" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="table-scroll" style="max-height: 155px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th class="num">Price</th>
+                <th class="num"></th>
+              </tr>
+            </thead>
+            <tbody id="snap-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSACTION LEDGER -->
+    <section class="card">
+      <div class="panel-head">
+        <h2 class="panel-title">Transactions</h2>
+      </div>
+
+      <form id="tx-form" class="form-row-5">
+        <div class="field" style="margin:0;">
+          <label for="tx-type">Type</label>
+          <select id="tx-type">
+            <option value="BUY">BUY</option>
+            <option value="SELL">SELL</option>
+          </select>
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="tx-date">Date</label>
+          <input id="tx-date" type="date" required />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="tx-amount">Total (EUR)</label>
+          <input id="tx-amount" type="number" step="0.01" min="0.01" placeholder="30.00" required />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="tx-price">Price / Share (EUR)</label>
+          <input id="tx-price" type="number" step="0.01" min="0.01" placeholder="169.22" required />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="tx-shares">Exact Shares (optional)</label>
+          <input id="tx-shares" type="number" step="0.000000001" min="0" placeholder="Auto-calc" />
+        </div>
+        <button type="submit" class="primary">Add</button>
+      </form>
+
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th class="num">Shares</th>
+              <th class="num">Price</th>
+              <th class="num">Total</th>
+              <th class="num">Fee</th>
+              <th class="num">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tx-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div>State stored locally in browser localStorage · Static client-side gate</div>
+      <button type="button" id="reset-btn" class="danger btn-xs">Reset to Default Fill</button>
+    </footer>
+  </main>
+
+  <!-- PASSWORD / HASH MODAL -->
+  <div id="hash-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="panel-title">Generate Password SHA-256 Hash</h3>
+        <button type="button" class="btn-xs" data-close="hash-modal">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Type the password you want to use, copy the generated SHA-256 hash, and paste it into <span class="mono">CONFIG.PASSWORD_HASH</span> inside <span class="mono">index.html</span>.</p>
+        <div class="field">
+          <label for="hash-input">New Password</label>
+          <input id="hash-input" type="text" placeholder="Type new password..." autocomplete="off" />
+        </div>
+        <div id="hash-output" class="code-out dim">Waiting for input...</div>
+        <div class="btn-row">
+          <button type="button" id="copy-hash-btn" class="primary">Copy Hash</button>
+        </div>
+        <div id="hash-status" class="status-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPORT / IMPORT MODAL -->
+  <div id="io-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="panel-title">Export / Import JSON</h3>
+        <button type="button" class="btn-xs" data-close="io-modal">Close</button>
+      </div>
+      <div class="modal-body">
+        <p>Move your snapshots and transactions between devices by copying or downloading this JSON.</p>
+        <textarea id="io-textarea" rows="10" class="mono" style="margin-bottom:12px;"></textarea>
+        <div class="btn-row">
+          <button type="button" id="copy-json-btn">Copy JSON</button>
+          <button type="button" id="download-json-btn">Download .json</button>
+          <button type="button" id="import-json-btn" class="primary">Import JSON</button>
+        </div>
+        <div id="io-status" class="status-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // =========================================================================
+      // CONFIGURATION
+      // =========================================================================
+      const CONFIG = {
+        PASSWORD_HASH: "cea23596e00ddf3ac35a221d6c97bf7275d2bad0f20bfe8481df21b21f548445",
+        STORAGE_KEY: "vwce_tracker_state_v3",
+        SESSION_KEY: "vwce_tracker_unlocked_v3",
+
+        // Exact Lightyear fill: 2026-12-22 15:39
+        INITIAL_TRADE: {
+          id: "tx-initial-lightyear",
+          date: "2026-12-22",
+          time: "15:39",
+          type: "BUY",
+          shares: 0.177284008,
+          priceEur: 169.22,
+          totalEur: 30.00,
+          feeEur: 0.00
+        },
+
+        INITIAL_SNAPSHOTS: [
+          { date: "2026-12-22", priceEur: 169.22 }
+        ]
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      // Safe storage wrappers (never crash if browser blocks storage)
+      function safeLocalGet(key) {
+        try { return window.localStorage.getItem(key); } catch { return null; }
+      }
+      function safeLocalSet(key, val) {
+        try { window.localStorage.setItem(key, val); } catch { /* ignore */ }
+      }
+      function safeSessionGet(key) {
+        try { return window.sessionStorage.getItem(key); } catch { return null; }
+      }
+      function safeSessionSet(key, val) {
+        try { window.sessionStorage.setItem(key, val); } catch { /* ignore */ }
+      }
+      function safeSessionRemove(key) {
+        try { window.sessionStorage.removeItem(key); } catch { /* ignore */ }
+      }
+
+      // =========================================================================
+      // SHA-256 (Web Crypto + pure-JS fallback for file:// or non-HTTPS)
+      // =========================================================================
+      function sha256Fallback(str) {
+        const bytes = new TextEncoder().encode(str);
+        const bitLen = bytes.length * 8;
+        const totalLen = Math.ceil((bytes.length + 9) / 64) * 64;
+        const buf = new Uint8Array(totalLen);
+        buf.set(bytes);
+        buf[bytes.length] = 0x80;
+        const view = new DataView(buf.buffer);
+        view.setUint32(totalLen - 8, Math.floor(bitLen / 0x100000000), false);
+        view.setUint32(totalLen - 4, bitLen >>> 0, false);
+
+        const K = [
+          0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+          0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+          0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+          0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+          0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+          0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+          0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+          0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+        ];
+        const H = [
+          0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+          0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+        ];
+        const W = new Uint32Array(64);
+        const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+        for (let offset = 0; offset < totalLen; offset += 64) {
+          for (let i = 0; i < 16; i++) W[i] = view.getUint32(offset + i * 4, false);
+          for (let i = 16; i < 64; i++) {
+            const s0 = rotr(W[i - 15], 7) ^ rotr(W[i - 15], 18) ^ (W[i - 15] >>> 3);
+            const s1 = rotr(W[i - 2], 17) ^ rotr(W[i - 2], 19) ^ (W[i - 2] >>> 10);
+            W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+          }
+          let [a, b, c, d, e, f, g, h] = H;
+          for (let i = 0; i < 64; i++) {
+            const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+            const ch = (e & f) ^ (~e & g);
+            const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+            const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h = g; g = f; f = e; e = (d + t1) >>> 0;
+            d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+          }
+          H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+          H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+          H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+          H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+        }
+        return H.map((x) => x.toString(16).padStart(8, "0")).join("");
+      }
+
+      async function sha256Hex(str) {
+        if (window.crypto && window.crypto.subtle) {
+          const bytes = new TextEncoder().encode(str);
+          const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+          return Array.from(new Uint8Array(buf))
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+        }
+        return sha256Fallback(str);
+      }
+
+      // =========================================================================
+      // FORMATTERS
+      // =========================================================================
+      function todayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function fmtEur(n, signed = false) {
+        const val = Number(n) || 0;
+        const abs = Math.abs(val).toFixed(2);
+        if (signed) return `${val >= 0 ? "+" : "-"}€${abs}`;
+        return `${val < 0 ? "-" : ""}€${abs}`;
+      }
+
+      function fmtPct(n) {
+        const val = Number(n) || 0;
+        return `${val >= 0 ? "+" : ""}${val.toFixed(2)}%`;
+      }
+
+      function fmtShares(n) {
+        return (Number(n) || 0).toFixed(9);
+      }
+
+      // =========================================================================
+      // STATE
+      // =========================================================================
+      function createDefaultState() {
+        return {
+          transactions: [{ ...CONFIG.INITIAL_TRADE }],
+          snapshots: CONFIG.INITIAL_SNAPSHOTS.map((s) => ({ ...s }))
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = safeLocalGet(CONFIG.STORAGE_KEY);
+          if (!raw) {
+            const seeded = createDefaultState();
+            safeLocalSet(CONFIG.STORAGE_KEY, JSON.stringify(seeded));
+            return seeded;
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.transactions) || !Array.isArray(parsed.snapshots)) {
+            throw new Error("Invalid state");
+          }
+          return parsed;
+        } catch {
+          const seeded = createDefaultState();
+          safeLocalSet(CONFIG.STORAGE_KEY, JSON.stringify(seeded));
+          return seeded;
+        }
+      }
+
+      function saveState() {
+        safeLocalSet(CONFIG.STORAGE_KEY, JSON.stringify(state));
+      }
+
+      let state = loadState();
+      let chartMode = "history";
+      let chartHitPoints = [];
+
+      // =========================================================================
+      // PORTFOLIO MATH
+      // =========================================================================
+      function sortedTransactions() {
+        return [...state.transactions].sort((a, b) => a.date.localeCompare(b.date));
+      }
+
+      function sortedSnapshots() {
+        return [...state.snapshots].sort((a, b) => a.date.localeCompare(b.date));
+      }
+
+      function computePortfolio(asOfDate = null) {
+        let shares = 0;
+        let costBasis = 0;
+        let totalFees = 0;
+
+        for (const tx of sortedTransactions()) {
+          if (asOfDate && tx.date > asOfDate) continue;
+          const s = Number(tx.shares) || 0;
+          const total = Number(tx.totalEur) || 0;
+          const fee = Number(tx.feeEur) || 0;
+          totalFees += fee;
+
+          if (tx.type === "BUY") {
+            shares += s;
+            costBasis += total + fee;
+          } else if (tx.type === "SELL" && shares > 0) {
+            const sellRatio = Math.min(1, s / shares);
+            costBasis -= costBasis * sellRatio;
+            shares = Math.max(0, shares - s);
+          }
+        }
+
+        const snaps = sortedSnapshots();
+        let latestPrice = CONFIG.INITIAL_TRADE.priceEur;
+        let latestDate = CONFIG.INITIAL_TRADE.date;
+
+        if (snaps.length > 0) {
+          const last = snaps[snaps.length - 1];
+          latestPrice = Number(last.priceEur) || latestPrice;
+          latestDate = last.date;
+        }
+
+        const currentValue = shares * latestPrice;
+        const pnl = currentValue - costBasis;
+        const pnlPct = costBasis > 0 ? (pnl / costBasis) * 100 : 0;
+        const avgBuy = shares > 0 ? costBasis / shares : 0;
+
+        return { shares, costBasis, totalFees, latestPrice, latestDate, currentValue, pnl, pnlPct, avgBuy };
+      }
+
+      // =========================================================================
+      // RENDERING
+      // =========================================================================
+      function renderAll() {
+        const p = computePortfolio();
+
+        $("kpi-value").textContent = fmtEur(p.currentValue);
+        $("kpi-price-sub").textContent = `€${p.latestPrice.toFixed(2)}/sh (${p.latestDate})`;
+
+        $("kpi-invested").textContent = fmtEur(p.costBasis);
+        $("kpi-fees-sub").textContent = `Fees: ${fmtEur(p.totalFees)}`;
+
+        const pnlEl = $("kpi-pnl");
+        const pctEl = $("kpi-pnl-pct");
+        pnlEl.textContent = fmtEur(p.pnl, true);
+        pctEl.textContent = fmtPct(p.pnlPct);
+        pnlEl.classList.remove("pos", "neg");
+        pctEl.classList.remove("pos", "neg");
+        pnlEl.classList.add(p.pnl >= 0 ? "pos" : "neg");
+        pctEl.classList.add(p.pnl >= 0 ? "pos" : "neg");
+
+        $("kpi-shares").textContent = fmtShares(p.shares);
+        $("kpi-avg-sub").textContent = `Avg buy: ${fmtEur(p.avgBuy)}`;
+
+        renderSnapshotsTable();
+        renderTransactionsTable();
+        renderChart();
+      }
+
+      function renderSnapshotsTable() {
+        const snaps = sortedSnapshots().reverse();
+        $("snap-count").textContent = `${snaps.length} price snapshot${snaps.length === 1 ? "" : "s"} recorded`;
+        const tbody = $("snap-tbody");
+        tbody.innerHTML = "";
+
+        for (const s of snaps) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${s.date}</td>
+            <td class="num">€${Number(s.priceEur).toFixed(2)}</td>
+            <td class="num"><button type="button" class="danger btn-xs" data-del-snap="${s.date}">Del</button></td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+
+      function renderTransactionsTable() {
+        const txs = sortedTransactions().reverse();
+        const tbody = $("tx-tbody");
+        tbody.innerHTML = "";
+
+        for (const tx of txs) {
+          const tr = document.createElement("tr");
+          const badgeClass = tx.type === "SELL" ? "sell" : "buy";
+          const dateStr = tx.time ? `${tx.date} ${tx.time}` : tx.date;
+          tr.innerHTML = `
+            <td>${dateStr}</td>
+            <td><span class="badge ${badgeClass}">${tx.type}</span></td>
+            <td class="num">${fmtShares(tx.shares)}</td>
+            <td class="num">€${Number(tx.priceEur).toFixed(2)}</td>
+            <td class="num">${fmtEur(tx.totalEur)}</td>
+            <td class="num">${fmtEur(tx.feeEur || 0)}</td>
+            <td class="num"><button type="button" class="danger btn-xs" data-del-tx="${tx.id}">Del</button></td>
+          `;
+          tbody.appendChild(tr);
+        }
+      }
+
+      // =========================================================================
+      // CANVAS CHART
+      // =========================================================================
+      function buildSeries() {
+        if (chartMode === "history") {
+          return sortedSnapshots().map((s) => {
+            const pos = computePortfolio(s.date);
+            return {
+              label: s.date,
+              value: pos.shares * Number(s.priceEur),
+              baseline: pos.costBasis,
+              extra: `Price €${Number(s.priceEur).toFixed(2)}`
+            };
+          });
+        }
+
+        const p = computePortfolio();
+        const years = Number($("sl-years").value);
+        const annualRate = Number($("sl-rate").value) / 100;
+        const monthly = Number($("sl-monthly").value);
+        const monthlyRate = Math.pow(1 + annualRate, 1 / 12) - 1;
+
+        $("lbl-years").textContent = `${years} yr${years === 1 ? "" : "s"}`;
+        $("lbl-rate").textContent = `${(annualRate * 100).toFixed(1)}%`;
+        $("lbl-monthly").textContent = `€${monthly}`;
+
+        const startYear = new Date().getFullYear();
+        let val = p.currentValue;
+        let contrib = p.costBasis;
+        const pts = [{ label: `${startYear}`, value: val, baseline: contrib, extra: "Start" }];
+
+        for (let y = 1; y <= years; y++) {
+          for (let m = 0; m < 12; m++) {
+            val = val * (1 + monthlyRate) + monthly;
+            contrib += monthly;
+          }
+          pts.push({ label: `${startYear + y}`, value: val, baseline: contrib, extra: `Year ${y}` });
+        }
+
+        const last = pts[pts.length - 1];
+        const gain = last.value - last.baseline;
+        $("proj-end-val").textContent = fmtEur(last.value);
+        $("proj-contrib").textContent = fmtEur(last.baseline);
+        const gainEl = $("proj-gain");
+        gainEl.textContent = fmtEur(gain, true);
+        gainEl.className = `v ${gain >= 0 ? "pos" : "neg"}`;
+
+        return pts;
+      }
+
+      function renderChart() {
+        const canvas = $("chart-canvas");
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+
+        const ctx = canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+
+        const W = rect.width;
+        const H = rect.height;
+        const pad = { top: 20, right: 20, bottom: 32, left: 66 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        ctx.fillStyle = "#0b0b0c";
+        ctx.fillRect(0, 0, W, H);
+
+        const pts = buildSeries();
+        chartHitPoints = [];
+
+        if (pts.length === 0) {
+          ctx.fillStyle = "#71717a";
+          ctx.font = "12px monospace";
+          ctx.fillText("No data points yet.", pad.left, pad.top + 20);
+          return;
+        }
+
+        let minY = Infinity;
+        let maxY = -Infinity;
+        for (const pt of pts) {
+          minY = Math.min(minY, pt.value, pt.baseline);
+          maxY = Math.max(maxY, pt.value, pt.baseline);
+        }
+
+        if (minY === maxY) {
+          const margin = Math.max(2, maxY * 0.1);
+          minY = Math.max(0, minY - margin);
+          maxY = maxY + margin;
+        } else {
+          const span = maxY - minY;
+          minY = Math.max(0, minY - span * 0.12);
+          maxY = maxY + span * 0.12;
+        }
+
+        const xAt = (i) => pts.length === 1
+          ? pad.left + plotW / 2
+          : pad.left + (i / (pts.length - 1)) * plotW;
+
+        const yAt = (v) => pad.top + (1 - (v - minY) / (maxY - minY)) * plotH;
+
+        const ticks = 4;
+        ctx.font = "11px monospace";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i <= ticks; i++) {
+          const ratio = i / ticks;
+          const val = maxY - ratio * (maxY - minY);
+          const y = Math.round(pad.top + ratio * plotH) + 0.5;
+
+          ctx.strokeStyle = "#1e1e22";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(W - pad.right, y);
+          ctx.stroke();
+
+          ctx.fillStyle = "#71717a";
+          ctx.fillText(`€${val.toFixed(val >= 1000 ? 0 : 2)}`, pad.left - 8, y);
+        }
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = "#71717a";
+        const maxLabels = Math.min(pts.length, Math.max(2, Math.floor(plotW / 85)));
+        const step = pts.length <= maxLabels ? 1 : Math.ceil((pts.length - 1) / (maxLabels - 1));
+        for (let i = 0; i < pts.length; i += step) {
+          ctx.fillText(pts[i].label, xAt(i), H - pad.bottom + 10);
+        }
+        if (pts.length > 1 && (pts.length - 1) % step !== 0) {
+          ctx.fillText(pts[pts.length - 1].label, xAt(pts.length - 1), H - pad.bottom + 10);
+        }
+
+        ctx.save();
+        ctx.strokeStyle = "#52525b";
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        if (pts.length === 1) {
+          const y = yAt(pts[0].baseline);
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(W - pad.right, y);
+        } else {
+          pts.forEach((pt, i) => {
+            const x = xAt(i);
+            const y = yAt(pt.baseline);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        const lastPt = pts[pts.length - 1];
+        const lineColor = lastPt.value >= lastPt.baseline ? "#22c55e" : "#ef4444";
+
+        if (pts.length > 1) {
+          ctx.strokeStyle = lineColor;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          pts.forEach((pt, i) => {
+            const x = xAt(i);
+            const y = yAt(pt.value);
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        }
+
+        pts.forEach((pt, i) => {
+          const x = xAt(i);
+          const y = yAt(pt.value);
+          chartHitPoints.push({ x, y, pt });
+
+          if (pts.length <= 35 || i === 0 || i === pts.length - 1) {
+            ctx.fillStyle = "#0b0b0c";
+            ctx.strokeStyle = lineColor;
+            ctx.lineWidth = 2;
+            ctx.fillRect(x - 3, y - 3, 6, 6);
+            ctx.strokeRect(x - 3, y - 3, 6, 6);
+          }
+        });
+      }
+
+      function handleChartHover(e) {
+        const tooltip = $("chart-tooltip");
+        if (chartHitPoints.length === 0) {
+          tooltip.classList.add("hidden");
+          return;
+        }
+        const rect = $("chart-canvas").getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+
+        let closest = null;
+        let bestDist = Infinity;
+        for (const hp of chartHitPoints) {
+          const d = Math.abs(hp.x - mx);
+          if (d < bestDist) {
+            bestDist = d;
+            closest = hp;
+          }
+        }
+
+        if (!closest || bestDist > 40) {
+          tooltip.classList.add("hidden");
+          return;
+        }
+
+        const { pt, x, y } = closest;
+        const diff = pt.value - pt.baseline;
+        const diffCls = diff >= 0 ? "pos" : "neg";
+        tooltip.innerHTML = `
+          <div><strong>${pt.label}</strong> <span class="dim">${pt.extra}</span></div>
+          <div>Value: ${fmtEur(pt.value)}</div>
+          <div>Cost:  ${fmtEur(pt.baseline)}</div>
+          <div class="${diffCls}">P&amp;L:   ${fmtEur(diff, true)}</div>
+        `;
+        tooltip.classList.remove("hidden");
+
+        const tw = tooltip.offsetWidth;
+        const left = x + 12 + tw > rect.width ? Math.max(6, x - tw - 12) : x + 12;
+        const top = Math.max(6, Math.min(rect.height - tooltip.offsetHeight - 6, y - 20));
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      }
+
+      // =========================================================================
+      // AUTHENTICATION
+      // =========================================================================
+      function unlockApp() {
+        safeSessionSet(CONFIG.SESSION_KEY, "1");
+        $("lock-screen").classList.add("hidden");
+        $("app").classList.remove("hidden");
+        $("login-error").textContent = "";
+        $("pw-input").value = "";
+        $("snap-date").value = todayISO();
+        $("tx-date").value = todayISO();
+        renderAll();
+      }
+
+      function lockApp() {
+        safeSessionRemove(CONFIG.SESSION_KEY);
+        $("app").classList.add("hidden");
+        $("lock-screen").classList.remove("hidden");
+        $("pw-input").type = "password";
+        $("toggle-pw-btn").textContent = "Show";
+        $("pw-input").focus();
+      }
+
+      // =========================================================================
+      // EVENT LISTENERS
+      // =========================================================================
+      $("toggle-pw-btn").addEventListener("click", () => {
+        const input = $("pw-input");
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        $("toggle-pw-btn").textContent = isHidden ? "Hide" : "Show";
+        input.focus();
+      });
+
+      $("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const val = $("pw-input").value;
+        try {
+          const digest = await sha256Hex(val);
+          if (digest === CONFIG.PASSWORD_HASH.trim().toLowerCase()) {
+            unlockApp();
+          } else {
+            $("login-error").textContent = "Incorrect password.";
+            $("pw-input").select();
+          }
+        } catch (err) {
+          $("login-error").textContent = err.message || "Authentication error.";
+        }
+      });
+
+      $("lock-btn").addEventListener("click", lockApp);
+
+      $("tab-history").addEventListener("click", () => {
+        chartMode = "history";
+        $("tab-history").classList.add("active");
+        $("tab-projection").classList.remove("active");
+        $("projection-panel").classList.add("hidden");
+        renderChart();
+      });
+
+      $("tab-projection").addEventListener("click", () => {
+        chartMode = "projection";
+        $("tab-projection").classList.add("active");
+        $("tab-history").classList.remove("active");
+        $("projection-panel").classList.remove("hidden");
+        renderChart();
+      });
+
+      ["sl-years", "sl-rate", "sl-monthly"].forEach((id) => {
+        $(id).addEventListener("input", renderChart);
+      });
+
+      $("chart-canvas").addEventListener("mousemove", handleChartHover);
+      $("chart-canvas").addEventListener("mouseleave", () => {
+        $("chart-tooltip").classList.add("hidden");
+      });
+      window.addEventListener("resize", () => {
+        if (!$("app").classList.contains("hidden")) renderChart();
+      });
+
+      $("snapshot-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const date = $("snap-date").value;
+        const priceEur = Number($("snap-price").value);
+        if (!date || !(priceEur > 0)) return;
+
+        const existing = state.snapshots.find((s) => s.date === date);
+        if (existing) existing.priceEur = priceEur;
+        else state.snapshots.push({ date, priceEur });
+
+        saveState();
+        $("snap-price").value = "";
+        renderAll();
+      });
+
+      $("snap-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-snap]");
+        if (!btn) return;
+        const date = btn.getAttribute("data-del-snap");
+        state.snapshots = state.snapshots.filter((s) => s.date !== date);
+        saveState();
+        renderAll();
+      });
+
+      $("tx-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const type = $("tx-type").value;
+        const date = $("tx-date").value;
+        const totalEur = Number($("tx-amount").value);
+        const priceEur = Number($("tx-price").value);
+        const rawShares = $("tx-shares").value.trim();
+        if (!date || !(totalEur > 0) || !(priceEur > 0)) return;
+
+        const shares = rawShares !== "" && Number(rawShares) > 0
+          ? Number(rawShares)
+          : totalEur / priceEur;
+
+        state.transactions.push({
+          id: `tx-${Date.now()}`,
+          date,
+          type,
+          shares,
+          priceEur,
+          totalEur,
+          feeEur: 0
+        });
+
+        if (!state.snapshots.some((s) => s.date === date)) {
+          state.snapshots.push({ date, priceEur });
+        }
+
+        saveState();
+        $("tx-amount").value = "";
+        $("tx-price").value = "";
+        $("tx-shares").value = "";
+        renderAll();
+      });
+
+      $("tx-tbody").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-del-tx]");
+        if (!btn) return;
+        const id = btn.getAttribute("data-del-tx");
+        state.transactions = state.transactions.filter((t) => t.id !== id);
+        saveState();
+        renderAll();
+      });
+
+      $("reset-btn").addEventListener("click", () => {
+        if (!confirm("Reset all transactions and snapshots back to the hardcoded default fill?")) return;
+        state = createDefaultState();
+        saveState();
+        renderAll();
+      });
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $(btn.getAttribute("data-close")).classList.add("hidden");
+        });
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.add("hidden");
+        });
+      });
+
+      $("open-hash-btn").addEventListener("click", () => {
+        $("hash-input").value = "";
+        $("hash-output").textContent = "Waiting for input...";
+        $("hash-output").classList.add("dim");
+        $("hash-status").textContent = "";
+        $("hash-modal").classList.remove("hidden");
+        $("hash-input").focus();
+      });
+
+      $("hash-input").addEventListener("input", async () => {
+        const val = $("hash-input").value;
+        $("hash-status").textContent = "";
+        if (!val) {
+          $("hash-output").textContent = "Waiting for input...";
+          $("hash-output").classList.add("dim");
+          return;
+        }
+        const hex = await sha256Hex(val);
+        $("hash-output").textContent = hex;
+        $("hash-output").classList.remove("dim");
+      });
+
+      $("copy-hash-btn").addEventListener("click", async () => {
+        const txt = $("hash-output").textContent;
+        if (!/^[0-9a-f]{64}$/.test(txt)) {
+          $("hash-status").textContent = "Type a password first.";
+          return;
+        }
+        await navigator.clipboard.writeText(txt);
+        $("hash-status").textContent = "Hash copied to clipboard.";
+      });
+
+      $("open-io-btn").addEventListener("click", () => {
+        $("io-textarea").value = JSON.stringify(state, null, 2);
+        $("io-status").textContent = "";
+        $("io-modal").classList.remove("hidden");
+      });
+
+      $("copy-json-btn").addEventListener("click", async () => {
+        await navigator.clipboard.writeText($("io-textarea").value);
+        $("io-status").textContent = "JSON copied to clipboard.";
+      });
+
+      $("download-json-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `vwce-tracker-${todayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        $("io-status").textContent = "Downloaded JSON backup.";
+      });
+
+      $("import-json-btn").addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse($("io-textarea").value);
+          if (!Array.isArray(parsed.transactions) || !Array.isArray(parsed.snapshots)) {
+            throw new Error("JSON must contain transactions[] and snapshots[] arrays.");
+          }
+          state = parsed;
+          saveState();
+          renderAll();
+          $("io-status").textContent = "Imported successfully.";
+        } catch (err) {
+          $("io-status").textContent = `Import failed: ${err.message}`;
+        }
+      });
+
+      if (safeSessionGet(CONFIG.SESSION_KEY) === "1") {
+        unlockApp();
+      }
+    })();
+  </script>
+</body>
+</html>
